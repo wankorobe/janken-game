@@ -7,98 +7,80 @@
 <title>魔装カードバトル</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+JP:wght@500;600;700;800&display=swap');
 
 :root {
-  --gold: #d7b66d;
-  --gold-light: #f6dfa0;
-  --purple: #9a70d5;
-  --blue: #69b9e8;
-  --panel: #151522;
-  --text: #eee8db;
-  --muted: #9d99a9;
+  --gold: #e7c77e;
+  --gold-light: #fff0bd;
+  --blue: #53baff;
+  --purple: #b17aff;
+  --red: #e66c91;
+  --bg: #090b18;
+  --panel: #17182b;
+  --text: #f4eddf;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 24px 14px 50px;
+  padding: 22px 12px 50px;
   color: var(--text);
   font-family: 'Noto Serif JP', serif;
   background:
-    radial-gradient(ellipse at 50% 15%, #34304b 0%, transparent 48%),
-    radial-gradient(ellipse at 50% 80%, #241d36 0%, transparent 55%),
-    linear-gradient(145deg, #090a12, #171522 55%, #090a12);
+    radial-gradient(ellipse at 50% 10%, #39305e 0%, transparent 45%),
+    radial-gradient(ellipse at 15% 65%, #152b58 0%, transparent 42%),
+    radial-gradient(ellipse at 85% 70%, #381c55 0%, transparent 42%),
+    linear-gradient(145deg, #080a16, #171528 55%, #080a16);
   overflow-x: hidden;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: .18;
-  background-image:
-    radial-gradient(2px 2px at 20% 30%, #f7d98d 50%, transparent),
-    radial-gradient(2px 2px at 80% 20%, #9a70d5 50%, transparent),
-    radial-gradient(2px 2px at 60% 70%, #f7d98d 50%, transparent),
-    radial-gradient(2px 2px at 30% 85%, #9a70d5 50%, transparent);
-  background-size: 180px 180px;
-}
-
-button {
-  font-family: inherit;
-}
+button { font-family: inherit; }
 
 .game-shell {
   width: 100%;
-  max-width: 720px;
+  max-width: 760px;
   margin: auto;
   position: relative;
 }
 
 .header {
   text-align: center;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
 .logo-sub {
   color: var(--gold);
   font-family: Cinzel, serif;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 5px;
 }
 
 h1 {
-  margin: 7px 0 4px;
+  margin: 6px 0;
   font-family: Cinzel, serif;
   font-size: clamp(27px, 6vw, 42px);
   letter-spacing: 3px;
   color: var(--gold-light);
-  text-shadow: 0 0 18px #d7b66d66;
+  text-shadow: 0 0 20px #e7c77e77;
 }
 
 .header p {
-  color: #aaa4b8;
+  margin: 6px 0;
+  color: #b7aecb;
   font-size: 12px;
   letter-spacing: 2px;
-  margin: 8px 0 0;
 }
 
 .status-bar {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 16px;
-  border: 1px solid #65553a;
-  background: linear-gradient(90deg, #171522, #292337, #171522);
+  padding: 10px 14px;
+  border: 1px solid #77623d;
+  background: linear-gradient(90deg, #151525, #302843, #151525);
   color: var(--gold-light);
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 1px;
 }
 
@@ -108,41 +90,34 @@ h1 {
   height: 7px;
   margin-right: 7px;
   border-radius: 50%;
-  background: #78d5a0;
-  box-shadow: 0 0 9px #78d5a0;
+  background: #7ee4a7;
+  box-shadow: 0 0 9px #7ee4a7;
 }
 
 .arena {
   position: relative;
   margin-top: 12px;
-  padding: 20px 16px;
-  border: 1px solid #65553a;
+  padding: 20px 15px;
+  border: 1px solid #79613e;
   background:
-    radial-gradient(ellipse at center, #343047 0%, #1d1b2a 58%, #12121c 100%);
-  box-shadow:
-    inset 0 0 45px #00000088,
-    0 12px 40px #00000066;
+    radial-gradient(ellipse at center, #37304d 0%, #201d34 55%, #111321 100%);
+  box-shadow: inset 0 0 45px #000a, 0 12px 35px #0008;
   overflow: hidden;
+  transition: .3s;
 }
 
-.arena::before,
-.arena::after {
+.arena::before {
   content: "";
   position: absolute;
-  width: 220px;
-  height: 220px;
-  border: 1px solid #b28a4b22;
-  border-radius: 50%;
+  width: 290px;
+  height: 290px;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
+  border: 1px solid #e7c77e28;
+  border-radius: 50%;
+  box-shadow: 0 0 0 25px #e7c77e08, 0 0 0 50px #e7c77e05;
   pointer-events: none;
-}
-
-.arena::after {
-  width: 160px;
-  height: 160px;
-  border-style: dashed;
 }
 
 .fighter {
@@ -150,94 +125,95 @@ h1 {
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 13px;
   padding: 12px;
-  border: 1px solid #ffffff18;
-  background: linear-gradient(110deg, #ffffff0c, #ffffff03);
+  border: 1px solid #ffffff20;
+  background: linear-gradient(110deg, #ffffff12, #ffffff03);
 }
 
-.fighter.enemy {
-  border-left: 3px solid #bd6a80;
-}
-
-.fighter.player {
-  border-left: 3px solid #65a8d5;
-}
+.fighter.enemy { border-left: 3px solid #c16b9d; }
+.fighter.player { border-left: 3px solid #58b8ef; }
 
 .avatar {
-  flex: 0 0 66px;
-  height: 66px;
+  flex: 0 0 78px;
+  height: 82px;
   display: grid;
   place-items: center;
-  border: 1px solid #8d754c;
-  background: radial-gradient(circle, #51415c, #171522 72%);
-  font-size: 34px;
-  box-shadow: inset 0 0 18px #0008;
+  background: radial-gradient(circle, #4d426b, #151524 72%);
+  border: 1px solid #a58a5d;
 }
 
-.fighter-info {
-  flex: 1;
-  text-align: left;
+.avatar svg {
+  width: 75px;
+  height: 78px;
 }
+
+.fighter-info { flex: 1; text-align: left; }
 
 .fighter-label {
-  font-family: Cinzel, serif;
   color: var(--gold);
+  font-family: Cinzel, serif;
   font-size: 10px;
   letter-spacing: 2px;
 }
 
 .fighter-name {
-  font-size: 17px;
+  margin-top: 4px;
+  font-size: 16px;
   font-weight: bold;
-  margin-top: 3px;
 }
 
 .fighter-sub {
-  color: var(--muted);
-  font-size: 10px;
   margin-top: 4px;
+  color: #aaa3bd;
+  font-size: 10px;
 }
 
 .hand-display {
-  min-width: 75px;
-  height: 75px;
+  width: 94px;
+  height: 94px;
   display: grid;
   place-items: center;
-  font-size: 47px;
-  color: #e5d8b9;
-  filter: drop-shadow(0 0 8px #d7b66d55);
+  border: 1px solid #ffffff20;
+  background: #0b0c1b88;
+  color: #f6dfaa;
+}
+
+.hand-display svg {
+  width: 80px;
+  height: 80px;
+  filter: drop-shadow(0 0 9px #e7c77e66);
 }
 
 .vs {
   position: relative;
   z-index: 2;
   text-align: center;
-  margin: 13px 0;
+  margin: 12px 0;
   color: var(--gold);
   font-family: Cinzel, serif;
-  font-size: 19px;
-  letter-spacing: 5px;
-  text-shadow: 0 0 15px #d7b66d77;
+  font-size: 21px;
+  letter-spacing: 6px;
+  text-shadow: 0 0 15px #e7c77e99;
 }
 
 .battle-message {
   position: relative;
   z-index: 2;
-  margin: 18px 0;
-  min-height: 72px;
+  min-height: 76px;
+  margin: 17px 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  border-top: 1px solid #d7b66d33;
-  border-bottom: 1px solid #d7b66d33;
-  background: #08091266;
+  border-top: 1px solid #d7b66d44;
+  border-bottom: 1px solid #d7b66d44;
+  background: #08091299;
 }
 
 .countdown {
-  font-family: Cinzel, serif;
   color: var(--gold-light);
+  font-family: Cinzel, serif;
   font-size: 30px;
   font-weight: 800;
   letter-spacing: 4px;
@@ -246,7 +222,7 @@ h1 {
 
 .result {
   margin-top: 5px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: bold;
   color: #eee2c7;
 }
@@ -262,8 +238,8 @@ h1 {
 
 .section-title span {
   display: block;
-  margin-top: 4px;
-  color: #9991a5;
+  margin-top: 5px;
+  color: #aaa1b5;
   font-family: 'Noto Serif JP', serif;
   font-size: 10px;
   letter-spacing: 1px;
@@ -278,14 +254,11 @@ h1 {
 .hand-card {
   min-width: 0;
   position: relative;
-  padding: 13px 5px 12px;
+  padding: 12px 5px 11px;
   color: var(--text);
   border: 1px solid #766447;
-  background:
-    linear-gradient(145deg, #373344, #171722 70%);
-  box-shadow:
-    inset 0 0 15px #ffffff0a,
-    0 5px 12px #0007;
+  background: linear-gradient(145deg, #373344, #171722 70%);
+  box-shadow: inset 0 0 15px #ffffff0a, 0 5px 12px #0007;
   cursor: pointer;
   transition: .2s;
 }
@@ -293,41 +266,43 @@ h1 {
 .hand-card:hover:not(:disabled) {
   transform: translateY(-4px);
   border-color: var(--gold-light);
-  box-shadow: 0 0 18px #d7b66d44;
+  box-shadow: 0 0 18px #d7b66d55;
 }
 
 .hand-card.selected {
   border: 2px solid var(--gold-light);
-  background: linear-gradient(145deg, #54432d, #24202b);
-  box-shadow: 0 0 20px #d7b66d66;
+  background: linear-gradient(145deg, #51432d, #24202b);
+  box-shadow: 0 0 22px #d7b66d88;
   transform: translateY(-5px);
 }
 
 .hand-card:disabled {
-  opacity: .42;
+  opacity: .4;
   cursor: default;
 }
 
-.hand-icon {
-  height: 66px;
+.hand-art {
+  height: 91px;
   display: grid;
   place-items: center;
-  font-size: 43px;
-  color: #e9d7ad;
-  text-shadow: 0 0 12px #d7b66d66;
-  filter: drop-shadow(0 3px 3px #000);
+}
+
+.hand-art svg {
+  width: 90px;
+  height: 85px;
+  filter: drop-shadow(0 5px 5px #0009);
 }
 
 .hand-name {
-  margin-top: 5px;
+  margin-top: 6px;
   font-size: 14px;
   font-weight: bold;
 }
 
 .hand-type {
-  color: #aaa0b3;
-  font-size: 9px;
   margin-top: 3px;
+  color: #b9a9c9;
+  font-size: 9px;
   letter-spacing: 1px;
 }
 
@@ -346,7 +321,7 @@ h1 {
   font-size: 15px;
   letter-spacing: 2px;
   background: linear-gradient(110deg, #9c7440, #f0d28e, #a47b45);
-  box-shadow: 0 5px 18px #d7b66d33;
+  box-shadow: 0 5px 18px #d7b66d55;
   cursor: pointer;
   transition: .2s;
 }
@@ -362,7 +337,7 @@ h1 {
 }
 
 .hint {
-  color: #9992a3;
+  color: #aaa2b4;
   font-size: 11px;
   margin-top: 10px;
 }
@@ -381,9 +356,7 @@ h1 {
   border-right: 1px solid #514632;
 }
 
-.score-item:last-child {
-  border-right: none;
-}
+.score-item:last-child { border-right: none; }
 
 .score-label {
   color: #aaa0b0;
@@ -415,7 +388,7 @@ h1 {
 
 .magic-heading small {
   display: block;
-  color: #91869f;
+  color: #a59ab2;
   font-family: 'Noto Serif JP', serif;
   font-size: 10px;
   letter-spacing: 1px;
@@ -438,27 +411,20 @@ h1 {
   gap: 5px;
   border: 1px dashed #635476;
   background: #ffffff05;
-  color: #92869f;
+  color: #aaa0b3;
   text-align: center;
   font-size: 10px;
 }
 
-.magic-symbol {
-  font-size: 25px;
-  color: #9d7bc6;
-}
-
-.magic-card strong {
-  color: #b6a4cb;
-  font-size: 11px;
-}
+.magic-symbol { font-size: 25px; color: #b99bdf; }
+.magic-card strong { color: #c6b3d8; font-size: 11px; }
 
 .final-message {
-  min-height: 30px;
+  min-height: 32px;
   margin-top: 17px;
   text-align: center;
   color: var(--gold-light);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: bold;
 }
 
@@ -468,61 +434,80 @@ h1 {
   padding: 10px 24px;
   border: 1px solid #77658f;
   background: #272133;
-  color: #c8b5df;
+  color: #d0bee5;
   font-size: 12px;
   cursor: pointer;
 }
 
-.reset-button:hover {
-  background: #3b304b;
+.reset-button:hover { background: #3b304b; }
+
+.arena.win-effect {
+  animation: winFlash .65s ease-out;
+  box-shadow: inset 0 0 80px #ffd66b66, 0 0 30px #ffd66b55;
 }
 
-.pop {
-  animation: pop .3s ease-out;
+.arena.lose-effect {
+  animation: loseFlash .65s ease-out;
+  box-shadow: inset 0 0 80px #d52e7066, 0 0 30px #d52e7055;
+}
+
+.arena.draw-effect {
+  animation: drawFlash .65s ease-out;
+  box-shadow: inset 0 0 80px #57c7ff66, 0 0 30px #57c7ff55;
+}
+
+@keyframes winFlash {
+  0% { filter: brightness(2); }
+  100% { filter: brightness(1); }
+}
+
+@keyframes loseFlash {
+  0% { filter: brightness(.45) sepia(.5); }
+  100% { filter: brightness(1); }
+}
+
+@keyframes drawFlash {
+  0% { filter: brightness(1.8) hue-rotate(120deg); }
+  100% { filter: brightness(1); }
 }
 
 @keyframes pop {
-  0% { transform: scale(.5); filter: brightness(2); }
-  70% { transform: scale(1.2); }
-  100% { transform: scale(1); }
+  0% { transform: scale(.5); opacity: .3; }
+  70% { transform: scale(1.18); }
+  100% { transform: scale(1); opacity: 1; }
 }
 
-@media (max-width: 420px) {
-  body {
-    padding: 17px 9px 35px;
-  }
+.pop { animation: pop .35s ease-out; }
 
-  .arena {
-    padding: 13px 9px;
-  }
+.confetti {
+  position: fixed;
+  z-index: 99;
+  top: -15px;
+  width: 8px;
+  height: 13px;
+  pointer-events: none;
+  animation: fall 2.4s linear forwards;
+}
 
-  .fighter {
-    gap: 9px;
-    padding: 9px 7px;
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
   }
+}
 
-  .avatar {
-    flex-basis: 52px;
-    height: 52px;
-    font-size: 27px;
-  }
-
-  .fighter-name {
-    font-size: 14px;
-  }
-
-  .hand-display {
-    min-width: 58px;
-    font-size: 39px;
-  }
-
-  .hand-card {
-    padding: 10px 3px;
-  }
-
-  .hand-icon {
-    font-size: 35px;
-  }
+@media (max-width: 450px) {
+  body { padding: 16px 8px 35px; }
+  .arena { padding: 13px 8px; }
+  .fighter { gap: 8px; padding: 8px; }
+  .avatar { flex-basis: 57px; height: 62px; }
+  .avatar svg { width: 57px; height: 60px; }
+  .fighter-name { font-size: 13px; }
+  .hand-display { width: 68px; height: 68px; }
+  .hand-display svg { width: 61px; height: 61px; }
+  .hand-art { height: 74px; }
+  .hand-art svg { width: 73px; height: 70px; }
+  .hand-name { font-size: 12px; }
 }
 </style>
 </head>
@@ -531,167 +516,241 @@ h1 {
 
 <div class="game-shell">
 
-  <header class="header">
-    <div class="logo-sub">THE ARCANE DUEL</div>
-    <h1>魔装カードバトル</h1>
-    <p>運命を選び、勝利をつかめ。</p>
-  </header>
+<header class="header">
+  <div class="logo-sub">THE ARCANE DUEL</div>
+  <h1>魔装カードバトル</h1>
+  <p>運命を選び、勝利をつかめ。</p>
+</header>
 
-  <div class="status-bar">
-    <span><span class="status-dot"></span>ONLINE BATTLE</span>
-    <span id="round">ROUND 01 / 03</span>
+<div class="status-bar">
+  <span><span class="status-dot"></span>ONLINE BATTLE</span>
+  <span id="round">ROUND 01 / 03</span>
+</div>
+
+<main class="arena" id="arena">
+
+  <div class="fighter enemy">
+    <div class="avatar">
+      <!-- 闇の魔導騎士 -->
+      <svg viewBox="0 0 100 100" role="img" aria-label="闇の騎士">
+        <path d="M17 95 Q22 55 50 49 Q78 55 83 95Z" fill="#27213e" stroke="#9b70bd" stroke-width="2"/>
+        <path d="M22 75 L9 97 L42 97 L50 62Z" fill="#51406c"/>
+        <path d="M78 75 L91 97 L58 97 L50 62Z" fill="#332743"/>
+        <path d="M23 47 Q19 8 50 8 Q81 8 77 47 L66 36 L50 28 L34 36Z" fill="#30233d" stroke="#bd91d8" stroke-width="2"/>
+        <path d="M29 34 Q30 7 50 12 Q71 7 72 34 L63 25 L50 31 L37 25Z" fill="#e5d8eb"/>
+        <path d="M34 42 Q50 28 66 42 L62 61 Q50 73 38 61Z" fill="#d9c9df" stroke="#9b70bd" stroke-width="2"/>
+        <path d="M37 47 L47 46 L42 50Z M53 46 L63 47 L58 50Z" fill="#e94e9a"/>
+        <path d="M44 58 Q50 62 56 58" fill="none" stroke="#5b345c" stroke-width="2"/>
+        <path d="M23 39 L8 22 L18 55 L34 62Z" fill="#28203b" stroke="#b28acb"/>
+        <path d="M77 39 L92 22 L82 55 L66 62Z" fill="#28203b" stroke="#b28acb"/>
+      </svg>
+    </div>
+    <div class="fighter-info">
+      <div class="fighter-label">ENEMY</div>
+      <div class="fighter-name">闇の魔導騎士</div>
+      <div class="fighter-sub">UNKNOWN CLASS</div>
+    </div>
+    <div class="hand-display" id="cpu">?</div>
   </div>
 
-  <main class="arena">
+  <div class="vs">VS</div>
 
-    <div class="fighter enemy">
-      <div class="avatar">☠</div>
-      <div class="fighter-info">
-        <div class="fighter-label">ENEMY</div>
-        <div class="fighter-name">闇の魔導騎士</div>
-        <div class="fighter-sub">UNKNOWN CLASS</div>
-      </div>
-      <div class="hand-display" id="cpu">?</div>
+  <div class="fighter player">
+    <div class="avatar">
+      <!-- 魔装の戦士 -->
+      <svg viewBox="0 0 100 100" role="img" aria-label="魔装の戦士">
+        <path d="M15 96 Q21 56 50 51 Q79 56 85 96Z" fill="#163c61" stroke="#62bce9" stroke-width="2"/>
+        <path d="M23 71 L7 96 L43 96 L50 61Z" fill="#1e5d8c"/>
+        <path d="M77 71 L93 96 L57 96 L50 61Z" fill="#17456d"/>
+        <path d="M25 43 Q20 9 50 9 Q80 9 75 43 L65 31 L50 25 L35 31Z" fill="#18334f" stroke="#69bce6" stroke-width="2"/>
+        <path d="M30 32 Q33 9 50 13 Q67 9 70 32 L62 25 L50 29 L38 25Z" fill="#292c3c"/>
+        <path d="M34 41 Q50 29 66 41 L62 62 Q50 73 38 62Z" fill="#f1d5bf" stroke="#69bce6" stroke-width="2"/>
+        <path d="M36 46 L47 46 L42 51Z M53 46 L64 46 L58 51Z" fill="#2777c5"/>
+        <path d="M44 58 Q50 61 56 58" fill="none" stroke="#975e61" stroke-width="2"/>
+        <path d="M23 38 L10 26 L18 60 L34 63Z" fill="#17466d" stroke="#69bce6"/>
+        <path d="M77 38 L90 26 L82 60 L66 63Z" fill="#17466d" stroke="#69bce6"/>
+        <path d="M50 70 L55 80 L50 88 L45 80Z" fill="#f0d17e"/>
+      </svg>
     </div>
-
-    <div class="vs">VS</div>
-
-    <div class="fighter player">
-      <div class="avatar">⚔</div>
-      <div class="fighter-info">
-        <div class="fighter-label">PLAYER</div>
-        <div class="fighter-name">あなた</div>
-        <div class="fighter-sub">ARCANE CHALLENGER</div>
-      </div>
-      <div class="hand-display" id="player">?</div>
+    <div class="fighter-info">
+      <div class="fighter-label">PLAYER</div>
+      <div class="fighter-name">あなた</div>
+      <div class="fighter-sub">ARCANE CHALLENGER</div>
     </div>
+    <div class="hand-display" id="player">?</div>
+  </div>
 
-    <div class="battle-message">
-      <div class="countdown" id="countdown">READY</div>
-      <div class="result" id="result">戦いの準備をしよう</div>
-    </div>
+  <div class="battle-message">
+    <div class="countdown" id="countdown">READY</div>
+    <div class="result" id="result">戦いの準備をしよう</div>
+  </div>
 
-    <div class="section-title">
-      SELECT YOUR EQUIPMENT
-      <span>使用する装備を選択せよ</span>
-    </div>
+  <div class="section-title">
+    SELECT YOUR EQUIPMENT
+    <span>使用する装備を選択せよ</span>
+  </div>
 
-    <div class="hand-choices">
-      <button class="hand-card" id="rock" onclick="selectHand('グー')" disabled>
-        <div class="hand-icon">✊</div>
-        <div class="hand-name">鉄拳の籠手</div>
-        <div class="hand-type">STONE / ROCK</div>
-      </button>
+  <div class="hand-choices">
 
-      <button class="hand-card" id="scissors" onclick="selectHand('チョキ')" disabled>
-        <div class="hand-icon">⚔</div>
-        <div class="hand-name">双刃の剣</div>
-        <div class="hand-type">BLADE / SCISSORS</div>
-      </button>
-
-      <button class="hand-card" id="paper" onclick="selectHand('パー')" disabled>
-        <div class="hand-icon">🛡</div>
-        <div class="hand-name">魔導の盾</div>
-        <div class="hand-type">SHIELD / PAPER</div>
-      </button>
-    </div>
-
-    <div class="start-area">
-      <button class="main-button" id="start" onclick="startRound()">
-        BATTLE START
-      </button>
-      <div class="hint" id="hint">
-        戦闘開始後、「けん！」で装備を選択できます
+    <!-- グー：握った拳 -->
+    <button class="hand-card" id="rock" onclick="selectHand('グー')" disabled>
+      <div class="hand-art">
+        <svg viewBox="0 0 100 90" role="img" aria-label="握りこぶしのガントレット">
+          <defs>
+            <linearGradient id="metalFist" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff0bd"/>
+              <stop offset=".35" stop-color="#aeb7c7"/>
+              <stop offset=".65" stop-color="#53677f"/>
+              <stop offset="1" stop-color="#e6d6b1"/>
+            </linearGradient>
+          </defs>
+          <path d="M31 77 L27 63 L21 55 L18 39 Q18 32 24 32 Q29 32 31 40 L32 25 Q33 18 40 20 Q46 20 46 27 L46 17 Q48 10 55 13 Q61 14 60 21 L61 19 Q68 14 73 20 Q77 24 72 34 L78 37 Q87 44 81 57 L72 78Z" fill="url(#metalFist)" stroke="#243246" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M31 40 L42 42 L43 52 M46 27 L57 29 L57 42 M60 22 L70 28 L68 40 M25 49 L36 51 L38 61 M39 65 L70 65" fill="none" stroke="#f8edcf" stroke-width="3" stroke-linecap="round"/>
+          <path d="M34 76 L72 76 L68 87 L37 87Z" fill="#82643c" stroke="#e9c77b" stroke-width="2"/>
+          <path d="M43 79 L62 79 L58 84 L45 84Z" fill="#f6dfa0"/>
+        </svg>
       </div>
-    </div>
-
-    <div class="score-panel">
-      <div class="score-item">
-        <div class="score-label">WIN</div>
-        <span class="score-number" id="wins">0</span>
-      </div>
-      <div class="score-item">
-        <div class="score-label">DRAW</div>
-        <span class="score-number" id="draws">0</span>
-      </div>
-      <div class="score-item">
-        <div class="score-label">LOSE</div>
-        <span class="score-number" id="losses">0</span>
-      </div>
-    </div>
-
-    <section class="magic-area">
-      <div class="magic-heading">
-        ARCANE CARD DECK
-        <small>魔法カードエリア — COMING SOON</small>
-      </div>
-
-      <div class="magic-cards">
-        <div class="magic-card">
-          <div class="magic-symbol">✧</div>
-          <strong>魔法カード</strong>
-          <span>LOCKED</span>
-        </div>
-        <div class="magic-card">
-          <div class="magic-symbol">♜</div>
-          <strong>特殊能力</strong>
-          <span>LOCKED</span>
-        </div>
-        <div class="magic-card">
-          <div class="magic-symbol">☼</div>
-          <strong>必殺技</strong>
-          <span>LOCKED</span>
-        </div>
-      </div>
-    </section>
-
-    <div class="final-message" id="message"></div>
-
-    <button class="reset-button" onclick="resetGame()">
-      RESET / もう一度遊ぶ
+      <div class="hand-name">グー</div>
+      <div class="hand-type">鉄拳の籠手</div>
     </button>
 
-  </main>
+    <!-- チョキ：交差した双剣 -->
+    <button class="hand-card" id="scissors" onclick="selectHand('チョキ')" disabled>
+      <div class="hand-art">
+        <svg viewBox="0 0 100 90" role="img" aria-label="交差した二本の剣">
+          <defs>
+            <linearGradient id="bladeMetal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset=".5" stop-color="#8eb5d1"/>
+              <stop offset="1" stop-color="#354c69"/>
+            </linearGradient>
+          </defs>
+          <g transform="rotate(-35 50 45)">
+            <path d="M50 8 L59 57 L50 69 L41 57Z" fill="url(#bladeMetal)" stroke="#d8e7ed" stroke-width="1.5"/>
+            <path d="M50 9 L50 64" stroke="#fff" stroke-width="2"/>
+            <path d="M35 56 L65 56 L61 62 L39 62Z" fill="#b58b4d" stroke="#f1d18c" stroke-width="2"/>
+            <path d="M50 62 L50 82" stroke="#9b7347" stroke-width="6"/>
+            <path d="M43 81 L57 81 L54 87 L46 87Z" fill="#e7c77e"/>
+          </g>
+          <g transform="rotate(35 50 45)">
+            <path d="M50 8 L59 57 L50 69 L41 57Z" fill="url(#bladeMetal)" stroke="#d8e7ed" stroke-width="1.5"/>
+            <path d="M50 9 L50 64" stroke="#fff" stroke-width="2"/>
+            <path d="M35 56 L65 56 L61 62 L39 62Z" fill="#b58b4d" stroke="#f1d18c" stroke-width="2"/>
+            <path d="M50 62 L50 82" stroke="#9b7347" stroke-width="6"/>
+            <path d="M43 81 L57 81 L54 87 L46 87Z" fill="#e7c77e"/>
+          </g>
+        </svg>
+      </div>
+      <div class="hand-name">チョキ</div>
+      <div class="hand-type">双刃の剣</div>
+    </button>
+
+    <!-- パー：開いた手と盾 -->
+    <button class="hand-card" id="paper" onclick="selectHand('パー')" disabled>
+      <div class="hand-art">
+        <svg viewBox="0 0 100 90" role="img" aria-label="開いた手の形の魔法の盾">
+          <defs>
+            <linearGradient id="shieldMetal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff0c0"/>
+              <stop offset=".45" stop-color="#94b8cf"/>
+              <stop offset="1" stop-color="#344c78"/>
+            </linearGradient>
+          </defs>
+          <path d="M50 5 L89 19 L84 56 Q72 77 50 87 Q28 77 16 56 L11 19Z" fill="url(#shieldMetal)" stroke="#f0d28b" stroke-width="3"/>
+          <path d="M50 12 L80 23 L76 53 Q65 70 50 78 Q35 70 24 53 L20 23Z" fill="#243b60" stroke="#e5c67c" stroke-width="2"/>
+          <path d="M50 22 L55 39 L73 39 L59 50 L64 68 L50 57 L36 68 L41 50 L27 39 L45 39Z" fill="#b8e8fa" stroke="#fff" stroke-width="1.5"/>
+          <path d="M50 22 L50 57" stroke="#fff" stroke-width="2"/>
+          <path d="M50 87 L50 72" stroke="#e9ca80" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="hand-name">パー</div>
+      <div class="hand-type">魔導の盾</div>
+    </button>
+
+  </div>
+
+  <div class="start-area">
+    <button class="main-button" id="start" onclick="startRound()">BATTLE START</button>
+    <div class="hint" id="hint">「けん！」の表示中に装備を選択できます</div>
+  </div>
+
+  <div class="score-panel">
+    <div class="score-item">
+      <div class="score-label">WIN</div>
+      <span class="score-number" id="wins">0</span>
+    </div>
+    <div class="score-item">
+      <div class="score-label">DRAW</div>
+      <span class="score-number" id="draws">0</span>
+    </div>
+    <div class="score-item">
+      <div class="score-label">LOSE</div>
+      <span class="score-number" id="losses">0</span>
+    </div>
+  </div>
+
+  <section class="magic-area">
+    <div class="magic-heading">
+      ARCANE CARD DECK
+      <small>魔法カードエリア — COMING SOON</small>
+    </div>
+    <div class="magic-cards">
+      <div class="magic-card">
+        <div class="magic-symbol">✧</div>
+        <strong>魔法カード</strong>
+        <span>LOCKED</span>
+      </div>
+      <div class="magic-card">
+        <div class="magic-symbol">♜</div>
+        <strong>特殊能力</strong>
+        <span>LOCKED</span>
+      </div>
+      <div class="magic-card">
+        <div class="magic-symbol">☼</div>
+        <strong>必殺技</strong>
+        <span>LOCKED</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="final-message" id="message"></div>
+  <button class="reset-button" onclick="resetGame()">RESET / もう一度遊ぶ</button>
+
+</main>
 </div>
 
 <script>
-// =====================================
+// ===================================
 // ゲームデータ
-// 将来、魔法カードや特殊能力をここに追加
-// =====================================
+// ===================================
 
 const HANDS = {
   "グー": {
     id: "rock",
-    name: "鉄拳の籠手",
     emoji: "✊",
-    beats: "チョキ"
+    beats: "チョキ",
+    name: "鉄拳の籠手"
   },
   "チョキ": {
     id: "scissors",
-    name: "双刃の剣",
     emoji: "⚔",
-    beats: "パー"
+    beats: "パー",
+    name: "双刃の剣"
   },
   "パー": {
     id: "paper",
-    name: "魔導の盾",
     emoji: "🛡",
-    beats: "グー"
+    beats: "グー",
+    name: "魔導の盾"
   }
 };
 
-// 将来の魔法カード追加用データ
-// 例：
-// {
-//   id: "fire",
-//   name: "炎の魔法",
-//   description: "グーの威力を上げる",
-//   effect: "power_up",
-//   target: "rock"
-// }
-
+// 将来の魔法カード追加用
 const MAGIC_CARDS = [];
+
+// ===================================
+// 状態管理
+// ===================================
 
 let round = 1;
 let wins = 0;
@@ -701,10 +760,7 @@ let losses = 0;
 let choosing = false;
 let selectedHand = null;
 
-// =====================================
-// 画面操作
-// =====================================
-
+const arena = document.getElementById("arena");
 const countdownElement = document.getElementById("countdown");
 const resultElement = document.getElementById("result");
 const playerElement = document.getElementById("player");
@@ -727,12 +783,19 @@ function clearSelected() {
   });
 }
 
-// =====================================
+function clearEffects() {
+  arena.classList.remove("win-effect", "lose-effect", "draw-effect");
+  document.querySelectorAll(".confetti").forEach(item => item.remove());
+}
+
+// ===================================
 // ラウンド開始
-// =====================================
+// ===================================
 
 async function startRound() {
   if (choosing || round > 3) return;
+
+  clearEffects();
 
   choosing = true;
   selectedHand = null;
@@ -743,21 +806,19 @@ async function startRound() {
   playerElement.textContent = "?";
   cpuElement.textContent = "?";
 
-  resultElement.textContent = "装備を選択する準備をせよ";
+  resultElement.textContent = "戦闘開始！";
   document.getElementById("message").textContent = "";
 
   document.getElementById("hint").textContent =
-    "「けん！」の表示中に装備を選択してください";
+    "「けん！」の間に装備を選んでください";
 
   clearSelected();
-
   setHandButtons(false);
 
   countdownElement.textContent = "じゃん！";
 
   await wait(800);
 
-  // 待機中は選択を受け付ける
   if (!choosing) return;
 
   countdownElement.textContent = "けん！";
@@ -766,30 +827,27 @@ async function startRound() {
   setHandButtons(true);
 }
 
-// =====================================
-// プレイヤーの装備選択
-// =====================================
+// ===================================
+// プレイヤー選択
+// ===================================
 
 function selectHand(hand) {
   if (!choosing || selectedHand !== null) return;
 
   selectedHand = hand;
-
   clearSelected();
 
-  const selectedData = HANDS[hand];
+  const data = HANDS[hand];
+  document.getElementById(data.id).classList.add("selected");
 
-  document.getElementById(selectedData.id).classList.add("selected");
-
-  // 選んだ瞬間にぽん！
   countdownElement.textContent = "ぽん！！";
 
   showResult();
 }
 
-// =====================================
+// ===================================
 // 勝敗判定
-// =====================================
+// ===================================
 
 function showResult() {
   if (!choosing || !selectedHand) return;
@@ -802,7 +860,6 @@ function showResult() {
   const playerData = HANDS[selectedHand];
   const cpuData = HANDS[cpuHand];
 
-  // 同時に装備を表示
   playerElement.textContent = playerData.emoji;
   cpuElement.textContent = cpuData.emoji;
 
@@ -816,17 +873,23 @@ function showResult() {
 
   setHandButtons(false);
 
+  let outcome;
+
   if (selectedHand === cpuHand) {
     draws++;
+    outcome = "draw";
     resultElement.textContent = "DRAW — 引き分け";
   } else if (playerData.beats === cpuHand) {
     wins++;
+    outcome = "win";
     resultElement.textContent = "VICTORY — あなたの勝利！";
   } else {
     losses++;
+    outcome = "lose";
     resultElement.textContent = "DEFEAT — あなたの敗北";
   }
 
+  playBattleEffect(outcome);
   updateScore();
 
   document.getElementById("hint").textContent =
@@ -834,7 +897,6 @@ function showResult() {
 
   if (round < 3) {
     round++;
-
     document.getElementById("round").textContent =
       "ROUND " + String(round).padStart(2, "0") + " / 03";
 
@@ -845,9 +907,45 @@ function showResult() {
   }
 }
 
-// =====================================
-// スコア更新
-// =====================================
+// ===================================
+// 勝敗演出
+// ===================================
+
+function playBattleEffect(outcome) {
+  clearEffects();
+
+  if (outcome === "win") {
+    arena.classList.add("win-effect");
+    createConfetti();
+  } else if (outcome === "lose") {
+    arena.classList.add("lose-effect");
+  } else {
+    arena.classList.add("draw-effect");
+  }
+}
+
+function createConfetti() {
+  const symbols = ["✦", "◆", "✧", "★", "♦"];
+
+  for (let i = 0; i < 45; i++) {
+    const piece = document.createElement("div");
+    piece.className = "confetti";
+    piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.color = ["#f5d98d", "#fff2bd", "#b9a0ed", "#75c9ed"][Math.floor(Math.random() * 4)];
+    piece.style.fontSize = (10 + Math.random() * 13) + "px";
+    piece.style.animationDuration = (1.5 + Math.random() * 1.4) + "s";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 3200);
+  }
+}
+
+// ===================================
+// スコア
+// ===================================
 
 function updateScore() {
   document.getElementById("wins").textContent = wins;
@@ -855,9 +953,9 @@ function updateScore() {
   document.getElementById("losses").textContent = losses;
 }
 
-// =====================================
+// ===================================
 // 最終結果
-// =====================================
+// ===================================
 
 function finishGame() {
   startButton.disabled = true;
@@ -878,16 +976,17 @@ function finishGame() {
     "戦闘終了。RESETで再挑戦できます";
 }
 
-// =====================================
-// ゲームリセット
-// =====================================
+// ===================================
+// リセット
+// ===================================
 
 function resetGame() {
+  clearEffects();
+
   round = 1;
   wins = 0;
   draws = 0;
   losses = 0;
-
   choosing = false;
   selectedHand = null;
 
@@ -902,9 +1001,8 @@ function resetGame() {
   cpuElement.textContent = "?";
 
   document.getElementById("message").textContent = "";
-
   document.getElementById("hint").textContent =
-    "戦闘開始後、「けん！」で装備を選択できます";
+    "「けん！」の表示中に装備を選択できます";
 
   clearSelected();
   setHandButtons(false);
