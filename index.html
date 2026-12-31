@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -11,7 +12,6 @@ body {
   background: #fff0f5;
   color: #59445a;
   padding: 25px 12px;
-  overflow-x: hidden;
 }
 h1 { color: #ff75a0; }
 .game {
@@ -33,15 +33,26 @@ button {
   cursor: pointer;
 }
 button:hover { background: #ff8fb5; }
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
 #result {
-  font-size: 24px;
+  font-size: 23px;
   font-weight: bold;
   margin: 20px 0;
   min-height: 35px;
 }
-#streak {
+#round {
+  color: #ff75a0;
+  font-size: 20px;
+  font-weight: bold;
+}
+#final {
+  font-size: 25px;
   color: #ff75a0;
   font-weight: bold;
+  margin: 15px;
 }
 .confetti {
   position: fixed;
@@ -68,7 +79,9 @@ button:hover { background: #ff8fb5; }
 <body>
 <div class="game">
 <h1>わくわくじゃんけん！</h1>
-<p>どの手を出す？</p>
+<p>全3回勝負！最後までがんばろう！</p>
+
+<div id="round">第1回戦</div>
 
 <div class="hand" id="player">❔</div>
 <div>あなた</div>
@@ -77,21 +90,28 @@ button:hover { background: #ff8fb5; }
 <div>コンピューター</div>
 
 <div id="result">じゃんけんぽん！</div>
-<div id="streak">連勝 0回</div>
 
-<button onclick="play(0)">✊ グー</button>
-<button onclick="play(1)">✌️ チョキ</button>
-<button onclick="play(2)">✋ パー</button>
+<div id="score">あなた 0勝 / あいこ 0回 / CPU 0勝</div>
 
-<p id="score">あなた 0勝 / あいこ 0回 / CPU 0勝</p>
+<button onclick="play(0)" id="rock">✊ グー</button>
+<button onclick="play(1)" id="scissors">✌️ チョキ</button>
+<button onclick="play(2)" id="paper">✋ パー</button>
+
+<div id="final"></div>
+<button onclick="resetGame()" id="reset" hidden>もう一度遊ぶ</button>
 </div>
 
 <script>
 let hands = ["✊", "✌️", "✋"];
-let win = 0, draw = 0, lose = 0;
-let streak = 0;
+let win = 0;
+let draw = 0;
+let lose = 0;
+let round = 1;
+let finished = false;
 
 function play(player) {
+  if (finished) return;
+
   let cpu = Math.floor(Math.random() * 3);
 
   document.getElementById("player").textContent = hands[player];
@@ -101,44 +121,88 @@ function play(player) {
 
   if (player === cpu) {
     draw++;
-    streak = 0;
-    result.textContent = "あいこ！もう一回！";
-  } else if ((player - cpu + 3) % 3 === 1) {
+    result.textContent = "あいこ！";
+  } else if ((player - cpu + 3) % 3 === 2) {
     win++;
-    streak++;
-    result.textContent = streak >= 3
-      ? "すごい！" + streak + "連勝！！"
-      : "やったー！あなたの勝ち！";
-    celebrate();
+    result.textContent = "やったー！あなたの勝ち！";
   } else {
     lose++;
-    streak = 0;
-    result.textContent = "ざんねん！次は勝とう！";
+    result.textContent = "ざんねん！CPUの勝ち！";
   }
 
-  document.getElementById("streak").textContent = "連勝 " + streak + "回";
+  updateScore();
 
+  if (round === 3) {
+    finishGame();
+  } else {
+    round++;
+    document.getElementById("round").textContent =
+      "第" + round + "回戦";
+  }
+}
+
+function updateScore() {
   document.getElementById("score").textContent =
-    `あなた ${win}勝 / あいこ ${draw}回 / CPU ${lose}勝`;
+    "あなた " + win + "勝 / あいこ " + draw +
+    "回 / CPU " + lose + "勝";
+}
+
+function finishGame() {
+  finished = true;
+
+  let final = document.getElementById("final");
+
+  if (win > lose) {
+    final.textContent = "優勝！おめでとう！！";
+    celebrate();
+  } else if (win < lose) {
+    final.textContent = "CPUの勝ち！次はがんばろう！";
+  } else {
+    final.textContent = "引き分け！いい勝負だったね！";
+  }
+
+  document.getElementById("round").textContent = "全3回終了！";
+
+  document.getElementById("rock").disabled = true;
+  document.getElementById("scissors").disabled = true;
+  document.getElementById("paper").disabled = true;
+  document.getElementById("reset").hidden = false;
 }
 
 function celebrate() {
-  const result = document.getElementById("result");
-  result.classList.remove("celebrate");
-  void result.offsetWidth;
-  result.classList.add("celebrate");
-
   const decorations = ["✨", "⭐", "🎉", "💖"];
 
-  for (let i = 0; i < 25; i++) {
+  for (let i = 0; i < 30; i++) {
     const item = document.createElement("div");
     item.className = "confetti";
-    item.textContent = decorations[Math.floor(Math.random() * decorations.length)];
+    item.textContent =
+      decorations[Math.floor(Math.random() * decorations.length)];
     item.style.left = Math.random() * 100 + "vw";
     item.style.animationDelay = Math.random() * 0.8 + "s";
     document.body.appendChild(item);
     setTimeout(() => item.remove(), 3000);
   }
+}
+
+function resetGame() {
+  win = 0;
+  draw = 0;
+  lose = 0;
+  round = 1;
+  finished = false;
+
+  document.getElementById("player").textContent = "❔";
+  document.getElementById("cpu").textContent = "❔";
+  document.getElementById("result").textContent = "じゃんけんぽん！";
+  document.getElementById("round").textContent = "第1回戦";
+  document.getElementById("final").textContent = "";
+  document.getElementById("reset").hidden = true;
+
+  document.getElementById("rock").disabled = false;
+  document.getElementById("scissors").disabled = false;
+  document.getElementById("paper").disabled = false;
+
+  updateScore();
 }
 </script>
 </body>
