@@ -10,20 +10,22 @@ body {
   text-align: center;
   background: #fff0f5;
   color: #59445a;
-  padding: 30px 15px;
+  padding: 25px 12px;
+  overflow-x: hidden;
 }
 h1 { color: #ff75a0; }
 .game {
   max-width: 420px;
   margin: auto;
   background: white;
-  padding: 25px;
+  padding: 25px 15px;
   border-radius: 25px;
+  box-shadow: 0 8px 25px #f5c6d8;
 }
-.hand { font-size: 65px; margin: 15px; }
+.hand { font-size: 65px; margin: 12px; }
 button {
-  font-size: 20px;
-  padding: 15px;
+  font-size: 19px;
+  padding: 14px;
   margin: 5px;
   border: none;
   border-radius: 15px;
@@ -31,45 +33,112 @@ button {
   cursor: pointer;
 }
 button:hover { background: #ff8fb5; }
-#result { font-size: 24px; font-weight: bold; margin: 20px; }
+#result {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 20px 0;
+  min-height: 35px;
+}
+#streak {
+  color: #ff75a0;
+  font-weight: bold;
+}
+.confetti {
+  position: fixed;
+  top: -20px;
+  font-size: 24px;
+  pointer-events: none;
+  animation: fall 2s linear forwards;
+  z-index: 10;
+}
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+.celebrate {
+  animation: pop .45s ease;
+}
+@keyframes pop {
+  50% { transform: scale(1.2); }
+}
 </style>
 </head>
 <body>
 <div class="game">
 <h1>わくわくじゃんけん！</h1>
 <p>どの手を出す？</p>
+
 <div class="hand" id="player">❔</div>
 <div>あなた</div>
+
 <div class="hand" id="cpu">❔</div>
 <div>コンピューター</div>
+
 <div id="result">じゃんけんぽん！</div>
+<div id="streak">連勝 0回</div>
+
 <button onclick="play(0)">✊ グー</button>
 <button onclick="play(1)">✌️ チョキ</button>
 <button onclick="play(2)">✋ パー</button>
+
 <p id="score">あなた 0勝 / あいこ 0回 / CPU 0勝</p>
 </div>
+
 <script>
 let hands = ["✊", "✌️", "✋"];
 let win = 0, draw = 0, lose = 0;
+let streak = 0;
 
 function play(player) {
   let cpu = Math.floor(Math.random() * 3);
+
   document.getElementById("player").textContent = hands[player];
   document.getElementById("cpu").textContent = hands[cpu];
 
+  const result = document.getElementById("result");
+
   if (player === cpu) {
     draw++;
-    document.getElementById("result").textContent = "あいこ！";
+    streak = 0;
+    result.textContent = "あいこ！もう一回！";
   } else if ((player - cpu + 3) % 3 === 1) {
     win++;
-    document.getElementById("result").textContent = "やったー！あなたの勝ち！";
+    streak++;
+    result.textContent = streak >= 3
+      ? "すごい！" + streak + "連勝！！"
+      : "やったー！あなたの勝ち！";
+    celebrate();
   } else {
     lose++;
-    document.getElementById("result").textContent = "ざんねん！もう一回！";
+    streak = 0;
+    result.textContent = "ざんねん！次は勝とう！";
   }
+
+  document.getElementById("streak").textContent = "連勝 " + streak + "回";
 
   document.getElementById("score").textContent =
     `あなた ${win}勝 / あいこ ${draw}回 / CPU ${lose}勝`;
+}
+
+function celebrate() {
+  const result = document.getElementById("result");
+  result.classList.remove("celebrate");
+  void result.offsetWidth;
+  result.classList.add("celebrate");
+
+  const decorations = ["✨", "⭐", "🎉", "💖"];
+
+  for (let i = 0; i < 25; i++) {
+    const item = document.createElement("div");
+    item.className = "confetti";
+    item.textContent = decorations[Math.floor(Math.random() * decorations.length)];
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.animationDelay = Math.random() * 0.8 + "s";
+    document.body.appendChild(item);
+    setTimeout(() => item.remove(), 3000);
+  }
 }
 </script>
 </body>
