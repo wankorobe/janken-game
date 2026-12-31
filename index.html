@@ -236,13 +236,14 @@ header p{font-size:12px;color:#b7aecb;letter-spacing:2px;margin:6px}
   text-shadow:0 4px 5px #000,0 0 25px currentColor;
   background:radial-gradient(ellipse at center,#080812bb,transparent 72%);
 }
-.battle-result-overlay.show{animation:finalReveal 2.2s ease-out both}
+.battle-result-overlay.show{animation:finalReveal .75s ease-out forwards}
 .battle-result-overlay.victory{color:#ffe39a}
 .battle-result-overlay.defeat{color:#ff829b}
 .battle-result-overlay small{font:700 14px 'Noto Serif JP',serif;letter-spacing:3px;color:#fff;text-shadow:0 2px 6px #000}
 @keyframes finalReveal{
-  0%{opacity:0;transform:scale(1.5);filter:blur(8px)} 18%{opacity:1;transform:scale(1);filter:blur(0)}
-  78%{opacity:1} 100%{opacity:0;transform:scale(.96)}
+  0%{opacity:0;transform:scale(1.5);filter:blur(8px)}
+  35%{opacity:1;transform:scale(1);filter:blur(0)}
+  100%{opacity:1;transform:scale(1);filter:blur(0)}
 }
 
 .confetti{position:fixed;z-index:99;top:-15px;pointer-events:none;animation:fall 2.4s linear forwards}
@@ -604,8 +605,11 @@ function updateRound(){
   $("round").textContent="ROUND "+String(round).padStart(2,"0");
 }
 function getRandomHand(){
-  const hands=Object.keys(HANDS);
-  return hands[Math.floor(Math.random()*hands.length)];
+  const hands=Object.keys(HANDS).filter(name=>!(enemyRockLocked && name==="グー"));
+  const choice=hands[Math.floor(Math.random()*hands.length)];
+  // グーロックの制限は、CPUが次の手を選んだ時点で消費する。
+  if(enemyRockLocked) enemyRockLocked=false;
+  return choice;
 }
 function setHandButtons(enabled){
   Object.entries(HANDS).forEach(([name,hand])=>{$(hand.id).disabled=!enabled || (playerRockLocked && name==="グー");});
@@ -703,9 +707,15 @@ function prepareRound(){
   setMagicField($("enemyMagicField"),null);
 
   $("countdown").textContent="SELECT";
-  $("result").textContent="魔法カードを使うか選んで、じゃんけんの手を決めよう";
-  $("cardHint").textContent="カードを選ぶとフィールドに伏せられるよ";
-  $("hint").textContent="魔法カードは任意。手札から1枚選択してください";
+  $("result").textContent=playerRockLocked
+    ? "グーロック発動中！このターンはグーのカードを選択できないよ。"
+    : "魔法カードを使うか選んで、じゃんけんの手を決めよう";
+  $("cardHint").textContent=playerRockLocked
+    ? "グーは選択不可！チョキかパーを選んでね"
+    : "カードを選ぶとフィールドに伏せられるよ";
+  $("hint").textContent=playerRockLocked
+    ? "グーロックの効果で、このターンはグーを選べません"
+    : "魔法カードは任意。手札から1枚選択してください";
   $("battleButton").disabled=true;
   $("battleButton").textContent="BATTLE START";
   setHandButtons(true);
@@ -719,7 +729,9 @@ function prepareRound(){
 function chooseCard(hand){
   if(gameFinished || revealed) return;
   if(playerRockLocked && hand==="グー"){ $("result").textContent="グーロックの効果中！このターンはグーを選べないよ。";return; }
-  playerChoice=hand;playerRockLocked=false;
+  playerChoice=hand;
+  // グーロックの制限は、合法な手を選んだだけでは解除しない。
+  // BATTLE STARTで勝敗判定に進むまで、選び直しを含めてグーを禁止する。
 
   // 相手の手と魔法使用を決定。公開までは秘密。
   if(enemyChoice===null){
@@ -756,6 +768,9 @@ async function revealBattle(){
   $("battleButton").textContent="REVEALING...";
 
   const p=playerChoice, e=enemyChoice;
+  // このターンの選択が確定したので、グーロックの1ターン制限を消費。
+  // 選択中の再選択では解除されず、ここで初めて解除する。
+  playerRockLocked=false;
   const playerUsed=playerMagicChoice;
   const enemyUsed=enemyMagicChoice;
 
@@ -804,6 +819,11 @@ async function revealBattle(){
   let enemyEffect=enemyUsed?MAGIC_TYPES[enemyUsed.name].effect:null;
   if(playerEffect==="counter") enemyEffect=null;
   if(enemyEffect==="counter") playerEffect=null;
+
+  // グーロックは「次のターン」に相手のグーを選択不可にする。
+  // 神の反乱で無効化された場合は、ロックも発生しない。
+  if(playerEffect==="groock") enemyRockLocked=true;
+  if(enemyEffect==="groock") playerRockLocked=true;
 
   if(playerUsed || enemyUsed){
     const hasCounter=(playerUsed && playerUsed.name==="神の反乱") || (enemyUsed && enemyUsed.name==="神の反乱");
@@ -1048,6 +1068,8 @@ function magicArt(name){
 // リセット・新しい決闘の配布
 // =====================================
 function resetGame(){
+  playerRockLocked=false;
+  enemyRockLocked=false;
   round=1;
   wins=0;
   draws=0;
