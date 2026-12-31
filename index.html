@@ -22,7 +22,11 @@ h1 { color: #ff75a0; }
   border-radius: 25px;
   box-shadow: 0 8px 25px #f5c6d8;
 }
-.hand { font-size: 65px; margin: 12px; }
+.hand {
+  font-size: 65px;
+  margin: 12px;
+  min-height: 75px;
+}
 button {
   font-size: 19px;
   padding: 14px;
@@ -48,6 +52,21 @@ button:disabled {
   font-size: 20px;
   font-weight: bold;
 }
+#countdown {
+  font-size: 42px;
+  font-weight: bold;
+  color: #ff75a0;
+  min-height: 65px;
+  margin: 15px 0;
+}
+.count-pop {
+  animation: countPop .45s ease;
+}
+@keyframes countPop {
+  0% { transform: scale(.5); opacity: 0; }
+  70% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); }
+}
 #final {
   font-size: 25px;
   color: #ff75a0;
@@ -68,6 +87,9 @@ button:disabled {
     opacity: 0;
   }
 }
+.choice-area {
+  margin: 15px 0;
+}
 </style>
 </head>
 <body>
@@ -78,21 +100,26 @@ button:disabled {
 
 <div id="round">第1回戦</div>
 
-<!-- コンピューターを上に表示 -->
 <div>コンピューター</div>
 <div class="hand" id="cpu">❔</div>
 
-<!-- あなたを下に表示 -->
+<div id="countdown">準備はいい？</div>
+
 <div>あなた</div>
 <div class="hand" id="player">❔</div>
 
-<div id="result">じゃんけんぽん！</div>
+<div id="result">スタートしてね！</div>
 
 <div id="score">あなた 0勝 / あいこ 0回 / CPU 0勝</div>
 
-<button onclick="play(0)" id="rock">✊ グー</button>
-<button onclick="play(1)" id="scissors">✌️ チョキ</button>
-<button onclick="play(2)" id="paper">✋ パー</button>
+<button id="start" onclick="startRound()">じゃんけんスタート！</button>
+
+<div class="choice-area" id="choices" hidden>
+  <p>ぽん！好きな手を選んでね！</p>
+  <button onclick="play(0)" id="rock">✊ グー</button>
+  <button onclick="play(1)" id="scissors">✌️ チョキ</button>
+  <button onclick="play(2)" id="paper">✋ パー</button>
+</div>
 
 <div id="final"></div>
 <button onclick="resetGame()" id="reset" hidden>もう一度遊ぶ</button>
@@ -105,14 +132,50 @@ let draw = 0;
 let lose = 0;
 let round = 1;
 let finished = false;
+let choosing = false;
+
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function startRound() {
+  if (finished || choosing) return;
+
+  choosing = true;
+
+  const start = document.getElementById("start");
+  const countdown = document.getElementById("countdown");
+  const result = document.getElementById("result");
+
+  start.disabled = true;
+  document.getElementById("choices").hidden = true;
+  document.getElementById("player").textContent = "❔";
+  document.getElementById("cpu").textContent = "❔";
+  result.textContent = "タイミングを合わせてね！";
+
+  const words = ["じゃん！", "けん！", "ぽん！！"];
+
+  for (const word of words) {
+    countdown.textContent = word;
+    countdown.classList.remove("count-pop");
+    void countdown.offsetWidth;
+    countdown.classList.add("count-pop");
+    await wait(800);
+  }
+
+  countdown.textContent = "選んでね！";
+  document.getElementById("choices").hidden = false;
+  result.textContent = "あなたの手は？";
+}
 
 function play(player) {
-  if (finished) return;
+  if (!choosing || finished) return;
+
+  choosing = false;
 
   let cpu = Math.floor(Math.random() * 3);
 
   document.getElementById("player").textContent = hands[player];
   document.getElementById("cpu").textContent = hands[cpu];
+  document.getElementById("choices").hidden = true;
 
   const result = document.getElementById("result");
 
@@ -135,6 +198,9 @@ function play(player) {
     round++;
     document.getElementById("round").textContent =
       "第" + round + "回戦";
+    document.getElementById("countdown").textContent = "次の勝負！";
+    document.getElementById("start").textContent = "次の勝負へ！";
+    document.getElementById("start").disabled = false;
   }
 }
 
@@ -159,10 +225,8 @@ function finishGame() {
   }
 
   document.getElementById("round").textContent = "全3回終了！";
-
-  document.getElementById("rock").disabled = true;
-  document.getElementById("scissors").disabled = true;
-  document.getElementById("paper").disabled = true;
+  document.getElementById("countdown").textContent = "ゲーム終了！";
+  document.getElementById("start").hidden = true;
   document.getElementById("reset").hidden = false;
 }
 
@@ -187,17 +251,20 @@ function resetGame() {
   lose = 0;
   round = 1;
   finished = false;
+  choosing = false;
 
   document.getElementById("player").textContent = "❔";
   document.getElementById("cpu").textContent = "❔";
-  document.getElementById("result").textContent = "じゃんけんぽん！";
+  document.getElementById("result").textContent = "スタートしてね！";
   document.getElementById("round").textContent = "第1回戦";
+  document.getElementById("countdown").textContent = "準備はいい？";
   document.getElementById("final").textContent = "";
   document.getElementById("reset").hidden = true;
 
-  document.getElementById("rock").disabled = false;
-  document.getElementById("scissors").disabled = false;
-  document.getElementById("paper").disabled = false;
+  document.getElementById("start").hidden = false;
+  document.getElementById("start").disabled = false;
+  document.getElementById("start").textContent = "じゃんけんスタート！";
+  document.getElementById("choices").hidden = true;
 
   updateScore();
 }
