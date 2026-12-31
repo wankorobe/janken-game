@@ -68,26 +68,23 @@ button:disabled {
     opacity: 0;
   }
 }
-.celebrate {
-  animation: pop .45s ease;
-}
-@keyframes pop {
-  50% { transform: scale(1.2); }
-}
 </style>
 </head>
 <body>
+
 <div class="game">
 <h1>わくわくじゃんけん！</h1>
 <p>全3回勝負！最後までがんばろう！</p>
 
 <div id="round">第1回戦</div>
 
-<div class="hand" id="player">❔</div>
-<div>あなた</div>
-
-<div class="hand" id="cpu">❔</div>
+<!-- コンピューターを上に表示 -->
 <div>コンピューター</div>
+<div class="hand" id="cpu">❔</div>
+
+<!-- あなたを下に表示 -->
+<div>あなた</div>
+<div class="hand" id="player">❔</div>
 
 <div id="result">じゃんけんぽん！</div>
 
@@ -205,5 +202,6 @@ function resetGame() {
   updateScore();
 }
 </script>
+
 </body>
 </html>
