@@ -41,6 +41,11 @@ button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
+.choice.selected {
+  background: #ff75a0;
+  color: white;
+  transform: scale(1.08);
+}
 #result {
   font-size: 23px;
   font-weight: bold;
@@ -90,6 +95,13 @@ button:disabled {
 .choice-area {
   margin: 15px 0;
 }
+.choice {
+  transition: transform .15s, background .15s;
+}
+#choice-message {
+  min-height: 24px;
+  color: #ff75a0;
+}
 </style>
 </head>
 <body>
@@ -115,10 +127,11 @@ button:disabled {
 <button id="start" onclick="startRound()">じゃんけんスタート！</button>
 
 <div class="choice-area" id="choices" hidden>
-  <p>ぽん！好きな手を選んでね！</p>
-  <button onclick="play(0)" id="rock">✊ グー</button>
-  <button onclick="play(1)" id="scissors">✌️ チョキ</button>
-  <button onclick="play(2)" id="paper">✋ パー</button>
+  <p>タイミングに合わせて手を選んでね！</p>
+  <button class="choice" onclick="selectHand(0)" id="rock">✊ グー</button>
+  <button class="choice" onclick="selectHand(1)" id="scissors">✌️ チョキ</button>
+  <button class="choice" onclick="selectHand(2)" id="paper">✋ パー</button>
+  <div id="choice-message">まだ手が選ばれていないよ</div>
 </div>
 
 <div id="final"></div>
@@ -133,6 +146,8 @@ let lose = 0;
 let round = 1;
 let finished = false;
 let choosing = false;
+let selectedHand = null;
+let countdownTimer = null;
 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -140,38 +155,72 @@ async function startRound() {
   if (finished || choosing) return;
 
   choosing = true;
+  selectedHand = null;
 
-  const start = document.getElementById("start");
-  const countdown = document.getElementById("countdown");
-  const result = document.getElementById("result");
-
-  start.disabled = true;
-  document.getElementById("choices").hidden = true;
+  document.getElementById("start").disabled = true;
+  document.getElementById("choices").hidden = false;
+  document.getElementById("choice-message").textContent =
+    "まだ手が選ばれていないよ";
   document.getElementById("player").textContent = "❔";
   document.getElementById("cpu").textContent = "❔";
-  result.textContent = "タイミングを合わせてね！";
+  document.getElementById("result").textContent = "勝負！";
 
+  clearSelection();
+
+  const countdown = document.getElementById("countdown");
   const words = ["じゃん！", "けん！", "ぽん！！"];
 
-  for (const word of words) {
-    countdown.textContent = word;
+  for (let i = 0; i < words.length; i++) {
+    if (!choosing) return;
+
+    countdown.textContent = words[i];
     countdown.classList.remove("count-pop");
     void countdown.offsetWidth;
     countdown.classList.add("count-pop");
+
+    if (i === 0) {
+      document.getElementById("choice-message").textContent =
+        "手を選んでね！";
+    }
+
     await wait(800);
   }
 
-  countdown.textContent = "選んでね！";
-  document.getElementById("choices").hidden = false;
-  result.textContent = "あなたの手は？";
+  if (!choosing) return;
+
+  if (selectedHand === null) {
+    selectedHand = Math.floor(Math.random() * 3);
+    document.getElementById("choice-message").textContent =
+      "選ばなかったのでランダム！";
+  }
+
+  showResult();
 }
 
-function play(player) {
+function selectHand(hand) {
   if (!choosing || finished) return;
 
+  selectedHand = hand;
+  clearSelection();
+
+  const ids = ["rock", "scissors", "paper"];
+  document.getElementById(ids[hand]).classList.add("selected");
+
+  document.getElementById("choice-message").textContent =
+    hands[hand] + " を選んだよ！";
+}
+
+function clearSelection() {
+  document.querySelectorAll(".choice").forEach(button => {
+    button.classList.remove("selected");
+  });
+}
+
+function showResult() {
   choosing = false;
 
-  let cpu = Math.floor(Math.random() * 3);
+  const player = selectedHand;
+  const cpu = Math.floor(Math.random() * 3);
 
   document.getElementById("player").textContent = hands[player];
   document.getElementById("cpu").textContent = hands[cpu];
@@ -213,7 +262,7 @@ function updateScore() {
 function finishGame() {
   finished = true;
 
-  let final = document.getElementById("final");
+  const final = document.getElementById("final");
 
   if (win > lose) {
     final.textContent = "優勝！おめでとう！！";
@@ -252,6 +301,7 @@ function resetGame() {
   round = 1;
   finished = false;
   choosing = false;
+  selectedHand = null;
 
   document.getElementById("player").textContent = "❔";
   document.getElementById("cpu").textContent = "❔";
@@ -266,6 +316,7 @@ function resetGame() {
   document.getElementById("start").textContent = "じゃんけんスタート！";
   document.getElementById("choices").hidden = true;
 
+  clearSelection();
   updateScore();
 }
 </script>
