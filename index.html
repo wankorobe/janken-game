@@ -211,6 +211,40 @@ header p{font-size:12px;color:#b7aecb;letter-spacing:2px;margin:6px}
 @keyframes win{0%{filter:brightness(2)}100%{filter:brightness(1)}}
 @keyframes lose{0%{filter:brightness(.4) sepia(.5)}100%{filter:brightness(1)}}
 @keyframes draw{0%{filter:brightness(1.8) hue-rotate(120deg)}100%{filter:brightness(1)}}
+
+/* ダメージを受けた側への衝撃演出 */
+.arena.screen-shake{animation:arenaShake .48s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes arenaShake{
+  0%,100%{transform:translateX(0)} 15%{transform:translateX(-8px)}
+  30%{transform:translateX(7px)} 45%{transform:translateX(-6px)}
+  60%{transform:translateX(5px)} 75%{transform:translateX(-3px)}
+}
+.fighter.damage-hit,.field-slot.damage-hit{position:relative;animation:damageFlash .72s ease-out both}
+.fighter.damage-hit::after,.field-slot.damage-hit::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border:2px solid #ff526e;
+  background:radial-gradient(circle at center,#ff294b99,transparent 72%);
+  box-shadow:inset 0 0 28px #ff315b99,0 0 20px #ff315b88;animation:damageBurst .72s ease-out both
+}
+@keyframes damageFlash{
+  0%{filter:brightness(2.8) saturate(1.8)} 35%{filter:brightness(.65) sepia(.8)} 100%{filter:brightness(1)}
+}
+@keyframes damageBurst{0%{opacity:0;transform:scale(.82)}25%{opacity:1;transform:scale(1.03)}100%{opacity:0;transform:scale(1.12)}}
+.battle-result-overlay{
+  position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:8px;pointer-events:none;opacity:0;text-align:center;
+  font:800 clamp(42px,10vw,76px) Cinzel,serif;letter-spacing:5px;
+  text-shadow:0 4px 5px #000,0 0 25px currentColor;
+  background:radial-gradient(ellipse at center,#080812bb,transparent 72%);
+}
+.battle-result-overlay.show{animation:finalReveal 2.2s ease-out both}
+.battle-result-overlay.victory{color:#ffe39a}
+.battle-result-overlay.defeat{color:#ff829b}
+.battle-result-overlay small{font:700 14px 'Noto Serif JP',serif;letter-spacing:3px;color:#fff;text-shadow:0 2px 6px #000}
+@keyframes finalReveal{
+  0%{opacity:0;transform:scale(1.5);filter:blur(8px)} 18%{opacity:1;transform:scale(1);filter:blur(0)}
+  78%{opacity:1} 100%{opacity:0;transform:scale(.96)}
+}
+
 .confetti{position:fixed;z-index:99;top:-15px;pointer-events:none;animation:fall 2.4s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
 @media(max-width:430px){
@@ -293,10 +327,61 @@ header p{font-size:12px;color:#b7aecb;letter-spacing:2px;margin:6px}
 .vs-small::after{transform:scaleX(-1)}
 @media(max-width:430px){.battlefield{padding:16px 8px}}
 
+
+.title-screen{min-height:100vh;display:grid;place-items:center;padding:28px 14px;background:radial-gradient(ellipse at 50% 35%,#41345eaa,transparent 48%),radial-gradient(ellipse at 50% 100%,#172d49,transparent 55%),linear-gradient(145deg,#070914,#171526 55%,#080a15)}
+.title-inner{width:min(100%,560px);padding:34px 22px;text-align:center;border:1px solid #b18b50;background:linear-gradient(145deg,#171625ee,#0b101eee);box-shadow:inset 0 0 0 5px #0b0d18,inset 0 0 0 6px #72583a,0 18px 60px #000b}
+.title-inner h1{font-size:clamp(34px,8vw,58px);margin:12px 0}.title-copy{color:#c5b9d0;font-size:12px;letter-spacing:2px}
+.title-emblem{color:#d7b66d;font-size:25px;letter-spacing:8px;margin:30px 0}.title-start{display:block;margin:0 auto 10px}
+.settings-panel{margin:24px auto 0;padding:18px;text-align:left;border:1px solid #8c744b;background:#0b0d18}
+.settings-panel h2{text-align:center;color:#e7c77e;font:16px Cinzel,serif;letter-spacing:3px;margin:0 0 18px}
+.setting-label{display:block;color:#e7c77e;font-size:12px;margin:13px 0 7px}
+.setting-select{width:100%;padding:11px;background:#1c1a29;color:#f5eddf;border:1px solid #a88a5b;font:14px 'Noto Serif JP',serif}
+.magic-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.magic-toggle{display:flex;align-items:center;gap:7px;padding:9px;border:1px solid #8b8b94;background:#24232d;color:#eee;font-size:11px}
+.magic-toggle input{accent-color:#d7b66d}.settings-note{font-size:10px;line-height:1.8;color:#aaa1b5;margin:13px 0}
+[hidden]{display:none!important}.fighter{min-height:65px}.fighter-info{padding:2px 4px}
+.card{position:relative;border:2px solid #c7a15c;border-radius:7px;background:linear-gradient(145deg,#59472f,#252033 54%,#111521);box-shadow:inset 0 0 0 3px #15121b,inset 0 0 0 4px #e4c17a66,inset 0 0 22px #000b,0 7px 14px #0009}
+.card::before{content:"";position:absolute;inset:5px;border:1px solid #e7c77e66;border-radius:3px;pointer-events:none}
+.card.selected{border:2px solid #fff0bd;background:linear-gradient(145deg,#80633a,#30263b);box-shadow:0 0 24px #e7c77eaa;transform:translateY(-4px)}
+.card-art,.card-name,.card-type{position:relative;z-index:1}.card-name{color:#fff0bd;text-shadow:0 1px 5px #000}
+.magic-card{position:relative;overflow:hidden;min-height:190px;border:2px solid #c8cbd4;border-radius:7px;background:linear-gradient(145deg,#555866,#242633 52%,#10131d);box-shadow:inset 0 0 0 3px #151722,inset 0 0 0 4px #e8edf455,inset 0 0 22px #000b,0 7px 14px #0009;color:#f0eff5}
+.magic-card::before{content:"";position:absolute;inset:5px;border:1px solid #e0e4ee77;border-radius:3px;pointer-events:none}
+.magic-card.selected{border:2px solid #fff;box-shadow:0 0 20px #dce7ff99;background:linear-gradient(145deg,#6d7180,#292d3b)}
+.magic-card b{display:none}.magic-card .magic-art{height:82px;width:100%;display:grid;place-items:center;position:relative;z-index:1}
+.magic-card .magic-art svg{width:78px;height:76px;filter:drop-shadow(0 4px 8px #000)}
+.magic-card strong,.magic-card small{position:relative;z-index:1}.magic-card strong{color:#fff;font-size:13px}
+.magic-card small{font-size:9px;line-height:1.45;color:#d0d0da}.magic-title{color:#dce1ec}
+.magic{border-color:#8d929f;background:linear-gradient(135deg,#20232e,#11131d)}
+.slot-magic{border-color:#c5c9d4;background:linear-gradient(145deg,#626775,#252a38 55%,#111521);color:#f1f2f7}
+.slot-magic b{color:#fff}.life-display{flex-wrap:wrap}
+@media(max-width:430px){.magic-card{min-height:180px}.magic-settings{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
-<div class="game">
+
+<div class="title-screen" id="titleScreen">
+ <div class="title-inner">
+  <div class="sublogo">THE ARCANE DUEL</div><h1>魔法じゃんけん</h1>
+  <p class="title-copy">運命を変えるのは、三つの手と魔法の力。</p>
+  <div class="title-emblem">✧　✦　ᛟ　✦　✧</div>
+  <button class="main-button title-start" onclick="startGame()">対戦スタート</button>
+  <button class="reset" onclick="toggleSettings()">ルール・魔法カード設定</button>
+  <section class="settings-panel" id="settingsPanel" hidden>
+   <h2>DUEL SETTINGS</h2><label class="setting-label" for="lifeSetting">初期ライフ</label>
+   <select id="lifeSetting" class="setting-select">
+    <option value="1">1 ライフ</option><option value="2">2 ライフ</option><option value="3" selected>3 ライフ</option>
+    <option value="4">4 ライフ</option><option value="5">5 ライフ</option><option value="6">6 ライフ</option>
+    <option value="7">7 ライフ</option><option value="8">8 ライフ</option><option value="9">9 ライフ</option><option value="10">10 ライフ</option>
+   </select>
+   <div class="setting-label">使用する魔法カード</div><div id="magicSettings" class="magic-settings"></div>
+   <p class="settings-note">設定はあなたとCPUの両方に同じ条件で適用されるよ。魔法カードはそれぞれ3枚ずつ配られるよ。</p>
+   <button class="main-button" onclick="startGame()">この設定で対戦</button>
+  </section>
+ </div>
+</div>
+
+<div class="game" id="gameScreen" style="display:none">
 
 <header>
   <div class="sublogo">THE ARCANE DUEL</div>
@@ -310,32 +395,18 @@ header p{font-size:12px;color:#b7aecb;letter-spacing:2px;margin:6px}
 </div>
 
 <main class="arena" id="arena">
+  <div class="battle-result-overlay" id="battleResultOverlay" aria-live="assertive"></div>
 
-  <div class="fighter enemy">
-    <div class="avatar">
-      <svg viewBox="0 0 100 100" aria-label="闇の魔導騎士">
-        <path d="M17 95Q22 55 50 49Q78 55 83 95Z" fill="#27213e" stroke="#9b70bd" stroke-width="2"/>
-        <path d="M22 75L9 97H42L50 62Z" fill="#51406c"/>
-        <path d="M78 75L91 97H58L50 62Z" fill="#332743"/>
-        <path d="M23 47Q19 8 50 8Q81 8 77 47L66 36L50 28L34 36Z" fill="#30233d" stroke="#bd91d8" stroke-width="2"/>
-        <path d="M29 34Q30 7 50 12Q71 7 72 34L63 25L50 31L37 25Z" fill="#e5d8eb"/>
-        <path d="M34 42Q50 28 66 42L62 61Q50 73 38 61Z" fill="#d9c9df" stroke="#9b70bd" stroke-width="2"/>
-        <path d="M37 47L47 46L42 50ZM53 46L63 47L58 50Z" fill="#e94e9a"/>
-      </svg>
-    </div>
-    <div class="fighter-info">
-      <div class="fighter-label">ENEMY</div>
-      <div class="fighter-name">闇の魔導騎士</div>
-      <div class="fighter-sub">UNKNOWN CLASS</div>
-      <div class="life-display" id="enemyLife" aria-label="相手のライフ"></div>
-    </div>
-  </div>
+  <div class="fighter enemy"><div class="fighter-info">
+   <div class="fighter-label">OPPONENT</div><div class="fighter-name">CPU</div>
+   <div class="fighter-sub">ARCANE DUELIST</div><div class="life-display" id="enemyLife" aria-label="相手のライフ"></div>
+  </div></div>
 
   <div class="field-title">BATTLE FIELD<small>選んだカードがここにセットされる</small></div>
 
   <div class="battlefield">
     <div class="field-slot enemy-slot">
-      <div class="slot-label">ENEMY / 闇の魔導騎士</div>
+      <div class="slot-label">ENEMY / CPU</div>
       <div class="slot-main">
         <div class="slot-card" id="enemyCard">?</div>
         <div class="slot-magic none" id="enemyMagicField"><b>—</b><span>魔法なし</span></div>
@@ -362,7 +433,7 @@ header p{font-size:12px;color:#b7aecb;letter-spacing:2px;margin:6px}
   <section class="magic">
     <div class="magic-title">ARCANE CARD DECK<small>魔法カード — 使う場合は1枚選択（使用しなくてもOK）</small></div>
     <div class="magic-cards" id="magicHand"></div>
-    <div class="magic-note" id="magicNote">決闘開始時にランダムで2枚配られるよ。使ったカードは手札からなくなるよ。</div>
+    <div class="magic-note" id="magicNote">決闘開始時にランダムで3枚配られるよ。使ったカードは手札からなくなるよ。</div>
   </section>
 
   <div class="section-title">
@@ -472,32 +543,24 @@ const MAGIC_TYPES = {
     id:"phoenix", icon:"♨",
     description:"このターン負けても、ダメージを受けない。",
     effect:"phoenix"
-  }
+  },
+  "コピー": {id:"copy",icon:"◈",description:"相手の使用済み魔法からランダムに1枚コピーする。",effect:"copy"},
+  "グーロック": {id:"groock",icon:"✊",description:"次のターン、相手はグーを選べない。",effect:"groock"},
+  "起死回生": {id:"comeback",icon:"✦",description:"ライフ1のとき勝てば、相手に合計2ダメージ。",effect:"comeback"}
 };
 
-// 物理カード4枚から各プレイヤーへ2枚ずつランダム配布。
-// 同じ種類のカードが重複して配られる場合もある。
+// 使用可能な魔法カードを共通プールにし、両者へ3枚ずつ配る。
 function shuffle(array){
-  const result=[...array];
-  for(let i=result.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [result[i],result[j]]=[result[j],result[i]];
-  }
-  return result;
+ const result=[...array];for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;
 }
+const DEFAULT_MAGIC_NAMES=Object.keys(MAGIC_TYPES);
+let enabledMagicNames=[...DEFAULT_MAGIC_NAMES], initialLife=3;
+let playerUsedMagicHistory=[],enemyUsedMagicHistory=[];
+let playerRockLocked=false,enemyRockLocked=false;
 function dealMagicCards(){
-  const deck=[
-    "あいこ勝ち","あいこ勝ち",
-    "神の反乱","神の反乱",
-    "革命","革命",
-    "不死鳥の加護","不死鳥の加護"
-  ];
-  const shuffled=shuffle(deck);
-  let serial=0;
-  return {
-    player:shuffled.slice(0,2).map(name=>({uid:"p"+(++serial),name})),
-    enemy:shuffled.slice(2,4).map((name,i)=>({uid:"e"+(i+1),name}))
-  };
+ const deck=[];enabledMagicNames.forEach(name=>{for(let i=0;i<6;i++)deck.push(name);});
+ const shuffled=shuffle(deck);let serial=0;
+ return {player:shuffled.slice(0,3).map(name=>({uid:"p"+(++serial),name})),enemy:shuffled.slice(3,6).map((name,i)=>({uid:"e"+(i+1),name}))};
 }
 
 // =====================================
@@ -523,7 +586,7 @@ function renderLives(){
     const area=$(id);
     if(!area) return;
     area.innerHTML='';
-    for(let i=0;i<3;i++){
+    for(let i=0;i<initialLife;i++){
       const heart=document.createElement('span');
       heart.className='life-heart'+(i>=value?' empty':'');
       heart.textContent='♥';
@@ -531,7 +594,7 @@ function renderLives(){
     }
     const count=document.createElement('span');
     count.className='life-count';
-    count.textContent=value+'/3';
+    count.textContent=value+'/'+initialLife;
     area.appendChild(count);
   };
   draw('playerLife',playerLife);
@@ -545,13 +608,16 @@ function getRandomHand(){
   return hands[Math.floor(Math.random()*hands.length)];
 }
 function setHandButtons(enabled){
-  Object.values(HANDS).forEach(hand=>$(hand.id).disabled=!enabled);
+  Object.entries(HANDS).forEach(([name,hand])=>{$(hand.id).disabled=!enabled || (playerRockLocked && name==="グー");});
 }
 function clearSelection(){
   Object.values(HANDS).forEach(hand=>$(hand.id).classList.remove("selected"));
 }
 function clearEffects(){
-  $("arena").classList.remove("win","lose","draw","spell-drawwin","spell-counter","spell-phoenix");
+  $("arena").classList.remove("win","lose","draw","spell-drawwin","spell-counter","spell-phoenix","screen-shake");
+  document.querySelectorAll(".damage-hit").forEach(el=>el.classList.remove("damage-hit"));
+  const overlay=$("battleResultOverlay");
+  if(overlay){overlay.className="battle-result-overlay";overlay.innerHTML="";}
   document.querySelectorAll(".confetti").forEach(el=>el.remove());
 }
 
@@ -652,7 +718,8 @@ function prepareRound(){
 // =====================================
 function chooseCard(hand){
   if(gameFinished || revealed) return;
-  playerChoice=hand;
+  if(playerRockLocked && hand==="グー"){ $("result").textContent="グーロックの効果中！このターンはグーを選べないよ。";return; }
+  playerChoice=hand;playerRockLocked=false;
 
   // 相手の手と魔法使用を決定。公開までは秘密。
   if(enemyChoice===null){
@@ -804,6 +871,7 @@ async function revealBattle(){
   renderMagicHand();
 
   // 最終結果を大きなフラッシュとともに表示。勝敗に応じて相手のライフを減らす。
+  const playerLifeBefore=playerLife, enemyLifeBefore=enemyLife;
   let damageMessage="";
   if(outcome==="win"){
     wins++;
@@ -832,6 +900,8 @@ async function revealBattle(){
   }
   updateScore();
   playEffect(outcome);
+  if(playerLife<playerLifeBefore) playDamageEffect("player");
+  if(enemyLife<enemyLifeBefore) playDamageEffect("enemy");
 
   // どちらかのライフが0になったら決着。
   if(playerLife<=0 || enemyLife<=0){
@@ -882,6 +952,21 @@ function cardArt(hand){
 // =====================================
 // 演出
 // =====================================
+function playDamageEffect(side){
+  const arena=$("arena");
+  arena.classList.remove("screen-shake");
+  void arena.offsetWidth;
+  arena.classList.add("screen-shake");
+  const targets=side==="player"
+    ? [document.querySelector(".fighter.player"),document.querySelector(".field-slot.player-slot")]
+    : [document.querySelector(".fighter.enemy"),document.querySelector(".field-slot.enemy-slot")];
+  targets.forEach(el=>{
+    if(!el)return;
+    el.classList.remove("damage-hit");void el.offsetWidth;el.classList.add("damage-hit");
+    setTimeout(()=>el.classList.remove("damage-hit"),850);
+  });
+  setTimeout(()=>arena.classList.remove("screen-shake"),550);
+}
 function playEffect(outcome){
   clearEffects();
   $("arena").classList.add(outcome);
@@ -911,6 +996,10 @@ function finishGame(){
   const message=playerWon
     ? "VICTORY！相手のライフを0にした！あなたが闘技場を制した！"
     : "DEFEAT…あなたのライフが0になった……";
+  const overlay=$("battleResultOverlay");
+  overlay.className="battle-result-overlay show "+(playerWon?"victory":"defeat");
+  overlay.innerHTML=playerWon?"WINNER<small>YOU WIN</small>":"LOSE<small>YOU LOSE</small>";
+  $("countdown").textContent=playerWon?"VICTORY!":"DEFEAT";
   $("final").textContent=message+"（あなたのライフ "+playerLife+" / 相手のライフ "+enemyLife+"）";
   $("hint").textContent="RESETで最初から再挑戦できます";
   $("cardHint").textContent="決闘終了！ライフを0にした側が勝者！";
@@ -926,6 +1015,35 @@ function nextRound(){
   prepareRound();
 }
 
+
+function renderMagicSettings(){
+ const area=$("magicSettings");area.innerHTML="";
+ DEFAULT_MAGIC_NAMES.forEach(name=>{
+  const label=document.createElement("label");label.className="magic-toggle";
+  label.innerHTML=`<input type="checkbox" value="${name}" ${enabledMagicNames.includes(name)?"checked":""}> <span>${name}</span>`;
+  label.querySelector("input").addEventListener("change",e=>{if(e.target.checked){if(!enabledMagicNames.includes(name))enabledMagicNames.push(name);}else{enabledMagicNames=enabledMagicNames.filter(n=>n!==name);}});
+  area.appendChild(label);
+ });
+}
+function toggleSettings(){const p=$("settingsPanel");p.hidden=!p.hidden;if(!p.hidden)renderMagicSettings();}
+function startGame(){
+ initialLife=Math.max(1,Math.min(10,Number($("lifeSetting").value)||3));
+ $("titleScreen").style.display="none";$("gameScreen").style.display="block";resetGame();window.scrollTo({top:0,behavior:"smooth"});
+}
+function returnToTitle(){$("gameScreen").style.display="none";$("titleScreen").style.display="grid";$("settingsPanel").hidden=true;window.scrollTo({top:0,behavior:"smooth"});}
+function magicArt(name){
+ const art={
+ "あいこ勝ち":'<circle cx="50" cy="50" r="29" fill="none" stroke="#f4d889" stroke-width="4"/><path d="M50 15L58 39L82 50L58 61L50 85L42 61L18 50L42 39Z" fill="#f4d889"/><circle cx="50" cy="50" r="9" fill="#5a4a78"/>',
+ "神の反乱":'<path d="M50 12L82 30V65L50 88L18 65V30Z" fill="#8e9bad" stroke="#e6e9f1" stroke-width="4"/><path d="M28 50Q50 22 72 50Q50 78 28 50Z" fill="#252c3b" stroke="#fff" stroke-width="3"/><circle cx="50" cy="50" r="8" fill="#d8e8ff"/>',
+ "革命":'<path d="M50 12L59 36L85 36L64 52L72 79L50 63L28 79L36 52L15 36L41 36Z" fill="#d9a64d" stroke="#fff0bd" stroke-width="3"/>',
+ "不死鳥の加護":'<path d="M50 12Q76 31 69 56Q65 77 50 86Q35 77 31 56Q24 31 50 12Z" fill="#d96c43" stroke="#ffd58a" stroke-width="3"/><path d="M50 72Q25 51 39 30Q43 48 50 48Q57 48 61 30Q75 51 50 72Z" fill="#ffe6a2"/>',
+ "コピー":'<rect x="24" y="27" width="38" height="48" rx="5" fill="#687eaa" stroke="#e1e9ff" stroke-width="3" transform="rotate(-13 43 51)"/><rect x="39" y="20" width="38" height="48" rx="5" fill="#9c7dbd" stroke="#fff" stroke-width="3" transform="rotate(12 58 44)"/><path d="M50 36L56 46L67 48L58 55L60 67L50 60L40 67L42 55L33 48L44 46Z" fill="#fff0bd"/>',
+ "グーロック":'<path d="M29 71L26 48Q26 39 34 39Q40 39 40 47L41 27Q42 18 50 20Q58 20 58 28L59 23Q67 18 72 26L72 43Q83 42 82 54L78 74Z" fill="#8fa8c3" stroke="#e4efff" stroke-width="3"/><path d="M20 17L80 83M20 83L80 17" stroke="#d85c76" stroke-width="7"/>',
+ "起死回生":'<path d="M50 82Q12 55 29 30Q42 13 50 36Q58 13 71 30Q88 55 50 82Z" fill="#c64d5b" stroke="#ffd28a" stroke-width="3"/><path d="M50 66Q34 49 47 36Q48 49 57 47Q66 59 50 66Z" fill="#fff0bd"/>'
+ };
+ return `<svg viewBox="0 0 100 100" role="img" aria-label="${name}"><circle cx="50" cy="50" r="43" fill="#9da9c5" opacity=".12"/><circle cx="50" cy="50" r="40" fill="none" stroke="#d7dce8" stroke-opacity=".45" stroke-dasharray="3 5"/>${art[name]||""}</svg>`;
+}
+
 // =====================================
 // リセット・新しい決闘の配布
 // =====================================
@@ -934,8 +1052,8 @@ function resetGame(){
   wins=0;
   draws=0;
   losses=0;
-  playerLife=3;
-  enemyLife=3;
+  playerLife=initialLife;
+  enemyLife=initialLife;
   playerChoice=null;
   enemyChoice=null;
   revealed=false;
@@ -945,11 +1063,11 @@ function resetGame(){
   enemyMagicHand=dealt.enemy;
   updateScore();
   $("final").textContent="";
-  $("arena").classList.remove("win","lose","draw");
+  clearEffects();
   prepareRound();
 }
 
-resetGame();
+renderMagicSettings();
 </script>
 </body>
 </html>
