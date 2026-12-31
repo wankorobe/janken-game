@@ -3,321 +3,411 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>わくわくじゃんけん</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>わくわく じゃんけんゲーム</title>
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
+  margin: 0;
+  padding: 24px 16px;
   font-family: sans-serif;
   text-align: center;
-  background: #fff0f5;
-  color: #59445a;
-  padding: 25px 12px;
+  color: #594b62;
+  background: linear-gradient(135deg, #fff1f5, #f0f4ff);
 }
-h1 { color: #ff75a0; }
+
+h1 {
+  color: #ec83a6;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #93849b;
+  margin-bottom: 22px;
+}
+
 .game {
-  max-width: 420px;
+  max-width: 480px;
   margin: auto;
+  padding: 24px 18px;
   background: white;
-  padding: 25px 15px;
-  border-radius: 25px;
-  box-shadow: 0 8px 25px #f5c6d8;
+  border-radius: 28px;
+  box-shadow: 0 8px 24px #d8c9df55;
 }
+
+.round {
+  font-size: 17px;
+  font-weight: bold;
+  color: #a28ab7;
+  margin-bottom: 18px;
+}
+
+.character {
+  margin: 12px 0;
+}
+
+.character-name {
+  font-weight: bold;
+  font-size: 17px;
+}
+
 .hand {
-  font-size: 65px;
-  margin: 12px;
-  min-height: 75px;
+  font-size: 76px;
+  min-height: 100px;
+  margin: 4px 0;
 }
-button {
-  font-size: 19px;
-  padding: 14px;
-  margin: 5px;
-  border: none;
-  border-radius: 15px;
-  background: #ffb6cf;
-  cursor: pointer;
+
+.vs {
+  color: #f2a0b7;
+  font-weight: bold;
+  font-size: 20px;
+  margin: 4px;
 }
-button:hover { background: #ff8fb5; }
-button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
+
+.countdown {
+  min-height: 54px;
+  font-size: 34px;
+  font-weight: bold;
+  color: #f17caa;
+  margin: 14px 0;
 }
-.choice.selected {
-  background: #ff75a0;
-  color: white;
-  transform: scale(1.08);
-}
-#result {
+
+.result {
+  min-height: 42px;
   font-size: 23px;
   font-weight: bold;
-  margin: 20px 0;
-  min-height: 35px;
+  color: #8b76ba;
+  margin: 8px 0 18px;
 }
-#round {
-  color: #ff75a0;
-  font-size: 20px;
-  font-weight: bold;
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px 0;
 }
-#countdown {
+
+.hand-button {
+  width: 85px;
+  height: 85px;
+  border: 3px solid #f5c8d7;
+  border-radius: 20px;
+  background: #fff4f7;
   font-size: 42px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.hand-button.selected {
+  border-color: #ed77a0;
+  background: #ffe0eb;
+  transform: translateY(-5px);
+  box-shadow: 0 5px 12px #ed77a055;
+}
+
+.hand-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.start-button, .reset-button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 28px;
+  font-size: 16px;
   font-weight: bold;
-  color: #ff75a0;
-  min-height: 65px;
-  margin: 15px 0;
+  color: white;
+  background: #ed8eae;
+  cursor: pointer;
+  margin: 8px;
 }
-.count-pop {
-  animation: countPop .45s ease;
+
+.start-button:disabled {
+  background: #d8cbd2;
+  cursor: default;
 }
-@keyframes countPop {
-  0% { transform: scale(.5); opacity: 0; }
-  70% { transform: scale(1.25); opacity: 1; }
+
+.reset-button {
+  background: #a995cf;
+}
+
+.score {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 14px 5px;
+  border-radius: 18px;
+  background: #faf6ff;
+  font-weight: bold;
+}
+
+.score div {
+  font-size: 14px;
+}
+
+.score span {
+  display: block;
+  font-size: 23px;
+  margin-top: 5px;
+  color: #987fc1;
+}
+
+.message {
+  min-height: 32px;
+  margin-top: 16px;
+  font-weight: bold;
+  color: #e28aa9;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.5); }
+  70% { transform: scale(1.15); }
   100% { transform: scale(1); }
 }
-#final {
-  font-size: 25px;
-  color: #ff75a0;
-  font-weight: bold;
-  margin: 15px;
-}
-.confetti {
-  position: fixed;
-  top: -20px;
-  font-size: 24px;
-  pointer-events: none;
-  animation: fall 2s linear forwards;
-  z-index: 10;
-}
-@keyframes fall {
-  to {
-    transform: translateY(110vh) rotate(720deg);
-    opacity: 0;
-  }
-}
-.choice-area {
-  margin: 15px 0;
-}
-.choice {
-  transition: transform .15s, background .15s;
-}
-#choice-message {
-  min-height: 24px;
-  color: #ff75a0;
+
+.pop {
+  animation: pop 0.25s ease-out;
 }
 </style>
 </head>
+
 <body>
 
+<h1>わくわく じゃんけん！</h1>
+<div class="subtitle">コンピューターに勝てるかな？</div>
+
 <div class="game">
-<h1>わくわくじゃんけん！</h1>
-<p>全3回勝負！最後までがんばろう！</p>
 
-<div id="round">第1回戦</div>
+  <div class="round" id="round">第1回戦 / 全3回戦</div>
 
-<div>コンピューター</div>
-<div class="hand" id="cpu">❔</div>
+  <div class="character">
+    <div class="character-name">コンピューター</div>
+    <div class="hand" id="cpu">❔</div>
+  </div>
 
-<div id="countdown">準備はいい？</div>
+  <div class="vs">VS</div>
 
-<div>あなた</div>
-<div class="hand" id="player">❔</div>
+  <div class="character">
+    <div class="character-name">あなた</div>
+    <div class="hand" id="player">❔</div>
+  </div>
 
-<div id="result">スタートしてね！</div>
+  <div class="countdown" id="countdown">準備はいい？</div>
 
-<div id="score">あなた 0勝 / あいこ 0回 / CPU 0勝</div>
+  <div class="result" id="result">じゃんけんを始めよう！</div>
 
-<button id="start" onclick="startRound()">じゃんけんスタート！</button>
+  <div class="buttons">
+    <button class="hand-button" id="rock" onclick="selectHand('グー')">✊</button>
+    <button class="hand-button" id="scissors" onclick="selectHand('チョキ')">✌️</button>
+    <button class="hand-button" id="paper" onclick="selectHand('パー')">✋</button>
+  </div>
 
-<div class="choice-area" id="choices" hidden>
-  <p>タイミングに合わせて手を選んでね！</p>
-  <button class="choice" onclick="selectHand(0)" id="rock">✊ グー</button>
-  <button class="choice" onclick="selectHand(1)" id="scissors">✌️ チョキ</button>
-  <button class="choice" onclick="selectHand(2)" id="paper">✋ パー</button>
-  <div id="choice-message">まだ手が選ばれていないよ</div>
-</div>
+  <button class="start-button" id="start" onclick="startRound()">
+    じゃんけんスタート！
+  </button>
 
-<div id="final"></div>
-<button onclick="resetGame()" id="reset" hidden>もう一度遊ぶ</button>
+  <div class="score">
+    <div>勝ち<span id="wins">0</span></div>
+    <div>あいこ<span id="draws">0</span></div>
+    <div>負け<span id="losses">0</span></div>
+  </div>
+
+  <div class="message" id="message"></div>
+
+  <button class="reset-button" onclick="resetGame()">もう一度遊ぶ</button>
+
 </div>
 
 <script>
-let hands = ["✊", "✌️", "✋"];
-let win = 0;
-let draw = 0;
-let lose = 0;
-let round = 1;
-let finished = false;
-let choosing = false;
-let selectedHand = null;
-let countdownTimer = null;
+const hands = ["グー", "チョキ", "パー"];
 
-const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+const handEmoji = {
+  "グー": "✊",
+  "チョキ": "✌️",
+  "パー": "✋"
+};
+
+let selectedHand = null;
+let choosing = false;
+let round = 1;
+
+let wins = 0;
+let draws = 0;
+let losses = 0;
+
+const countdownElement = document.getElementById("countdown");
+const resultElement = document.getElementById("result");
+const playerElement = document.getElementById("player");
+const cpuElement = document.getElementById("cpu");
+const startButton = document.getElementById("start");
+
+function selectHand(hand) {
+  if (!choosing) return;
+
+  selectedHand = hand;
+
+  document.querySelectorAll(".hand-button").forEach(button => {
+    button.classList.remove("selected");
+  });
+
+  const buttonIds = {
+    "グー": "rock",
+    "チョキ": "scissors",
+    "パー": "paper"
+  };
+
+  document.getElementById(buttonIds[hand]).classList.add("selected");
+}
+
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
 
 async function startRound() {
-  if (finished || choosing) return;
+  if (choosing || round > 3) return;
 
   choosing = true;
   selectedHand = null;
 
-  document.getElementById("start").disabled = true;
-  document.getElementById("choices").hidden = false;
-  document.getElementById("choice-message").textContent =
-    "まだ手が選ばれていないよ";
-  document.getElementById("player").textContent = "❔";
-  document.getElementById("cpu").textContent = "❔";
-  document.getElementById("result").textContent = "勝負！";
+  startButton.disabled = true;
+  startButton.textContent = "じゃんけん中！";
 
-  clearSelection();
+  playerElement.textContent = "❔";
+  cpuElement.textContent = "❔";
+  resultElement.textContent = "手を選んでね！";
+  document.getElementById("message").textContent = "";
 
-  const countdown = document.getElementById("countdown");
-  const words = ["じゃん！", "けん！", "ぽん！！"];
+  document.querySelectorAll(".hand-button").forEach(button => {
+    button.disabled = false;
+    button.classList.remove("selected");
+  });
 
-  for (let i = 0; i < words.length; i++) {
-    if (!choosing) return;
+  const words = ["じゃん！", "けん！"];
 
-    countdown.textContent = words[i];
-    countdown.classList.remove("count-pop");
-    void countdown.offsetWidth;
-    countdown.classList.add("count-pop");
-
-    if (i === 0) {
-      document.getElementById("choice-message").textContent =
-        "手を選んでね！";
-    }
-
+  for (const word of words) {
+    countdownElement.textContent = word;
     await wait(800);
   }
 
-  if (!choosing) return;
-
-  if (selectedHand === null) {
-    selectedHand = Math.floor(Math.random() * 3);
-    document.getElementById("choice-message").textContent =
-      "選ばなかったのでランダム！";
-  }
-
+  // ぽん！の瞬間に手を確定して勝敗を表示
+  countdownElement.textContent = "ぽん！！";
   showResult();
 }
 
-function selectHand(hand) {
-  if (!choosing || finished) return;
-
-  selectedHand = hand;
-  clearSelection();
-
-  const ids = ["rock", "scissors", "paper"];
-  document.getElementById(ids[hand]).classList.add("selected");
-
-  document.getElementById("choice-message").textContent =
-    hands[hand] + " を選んだよ！";
-}
-
-function clearSelection() {
-  document.querySelectorAll(".choice").forEach(button => {
-    button.classList.remove("selected");
-  });
-}
-
 function showResult() {
+  if (!choosing) return;
+
   choosing = false;
 
-  const player = selectedHand;
-  const cpu = Math.floor(Math.random() * 3);
+  // 選んでいなければランダム
+  if (!selectedHand) {
+    selectedHand = hands[Math.floor(Math.random() * 3)];
+  }
 
-  document.getElementById("player").textContent = hands[player];
-  document.getElementById("cpu").textContent = hands[cpu];
-  document.getElementById("choices").hidden = true;
+  const cpuHand = hands[Math.floor(Math.random() * 3)];
 
-  const result = document.getElementById("result");
+  // ぽん！と同時に手を表示
+  playerElement.textContent = handEmoji[selectedHand];
+  cpuElement.textContent = handEmoji[cpuHand];
 
-  if (player === cpu) {
-    draw++;
-    result.textContent = "あいこ！";
-  } else if ((player - cpu + 3) % 3 === 2) {
-    win++;
-    result.textContent = "やったー！あなたの勝ち！";
+  playerElement.classList.remove("pop");
+  cpuElement.classList.remove("pop");
+
+  void playerElement.offsetWidth;
+
+  playerElement.classList.add("pop");
+  cpuElement.classList.add("pop");
+
+  document.querySelectorAll(".hand-button").forEach(button => {
+    button.disabled = true;
+  });
+
+  if (selectedHand === cpuHand) {
+    draws++;
+    resultElement.textContent = "あいこ！";
+  } else if (
+    (selectedHand === "グー" && cpuHand === "チョキ") ||
+    (selectedHand === "チョキ" && cpuHand === "パー") ||
+    (selectedHand === "パー" && cpuHand === "グー")
+  ) {
+    wins++;
+    resultElement.textContent = "あなたの勝ち！！";
   } else {
-    lose++;
-    result.textContent = "ざんねん！CPUの勝ち！";
+    losses++;
+    resultElement.textContent = "あなたの負け！";
   }
 
   updateScore();
 
-  if (round === 3) {
-    finishGame();
-  } else {
+  if (round < 3) {
     round++;
     document.getElementById("round").textContent =
-      "第" + round + "回戦";
-    document.getElementById("countdown").textContent = "次の勝負！";
-    document.getElementById("start").textContent = "次の勝負へ！";
-    document.getElementById("start").disabled = false;
+      "第" + round + "回戦 / 全3回戦";
+
+    startButton.disabled = false;
+    startButton.textContent = "次の勝負へ！";
+  } else {
+    finishGame();
   }
 }
 
 function updateScore() {
-  document.getElementById("score").textContent =
-    "あなた " + win + "勝 / あいこ " + draw +
-    "回 / CPU " + lose + "勝";
+  document.getElementById("wins").textContent = wins;
+  document.getElementById("draws").textContent = draws;
+  document.getElementById("losses").textContent = losses;
 }
 
 function finishGame() {
-  finished = true;
+  startButton.disabled = true;
+  startButton.textContent = "ゲーム終了！";
 
-  const final = document.getElementById("final");
+  let finalMessage = "";
 
-  if (win > lose) {
-    final.textContent = "優勝！おめでとう！！";
-    celebrate();
-  } else if (win < lose) {
-    final.textContent = "CPUの勝ち！次はがんばろう！";
+  if (wins > losses) {
+    finalMessage = "おめでとう！あなたの総合勝利！！";
+  } else if (wins < losses) {
+    finalMessage = "残念！コンピューターの勝ち！";
   } else {
-    final.textContent = "引き分け！いい勝負だったね！";
+    finalMessage = "引き分け！いい勝負だったね！";
   }
 
-  document.getElementById("round").textContent = "全3回終了！";
-  document.getElementById("countdown").textContent = "ゲーム終了！";
-  document.getElementById("start").hidden = true;
-  document.getElementById("reset").hidden = false;
-}
-
-function celebrate() {
-  const decorations = ["✨", "⭐", "🎉", "💖"];
-
-  for (let i = 0; i < 30; i++) {
-    const item = document.createElement("div");
-    item.className = "confetti";
-    item.textContent =
-      decorations[Math.floor(Math.random() * decorations.length)];
-    item.style.left = Math.random() * 100 + "vw";
-    item.style.animationDelay = Math.random() * 0.8 + "s";
-    document.body.appendChild(item);
-    setTimeout(() => item.remove(), 3000);
-  }
+  document.getElementById("message").textContent = finalMessage;
 }
 
 function resetGame() {
-  win = 0;
-  draw = 0;
-  lose = 0;
   round = 1;
-  finished = false;
-  choosing = false;
+  wins = 0;
+  draws = 0;
+  losses = 0;
   selectedHand = null;
+  choosing = false;
 
-  document.getElementById("player").textContent = "❔";
-  document.getElementById("cpu").textContent = "❔";
-  document.getElementById("result").textContent = "スタートしてね！";
-  document.getElementById("round").textContent = "第1回戦";
-  document.getElementById("countdown").textContent = "準備はいい？";
-  document.getElementById("final").textContent = "";
-  document.getElementById("reset").hidden = true;
-
-  document.getElementById("start").hidden = false;
-  document.getElementById("start").disabled = false;
-  document.getElementById("start").textContent = "じゃんけんスタート！";
-  document.getElementById("choices").hidden = true;
-
-  clearSelection();
   updateScore();
+
+  document.getElementById("round").textContent = "第1回戦 / 全3回戦";
+  document.getElementById("message").textContent = "";
+  countdownElement.textContent = "準備はいい？";
+  resultElement.textContent = "じゃんけんを始めよう！";
+
+  playerElement.textContent = "❔";
+  cpuElement.textContent = "❔";
+
+  document.querySelectorAll(".hand-button").forEach(button => {
+    button.disabled = false;
+    button.classList.remove("selected");
+  });
+
+  startButton.disabled = false;
+  startButton.textContent = "じゃんけんスタート！";
 }
 </script>
 
